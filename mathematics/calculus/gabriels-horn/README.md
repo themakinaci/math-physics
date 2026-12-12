@@ -48,6 +48,16 @@ $\int_1^\infty x^{-p}\,dx$ yalnızca $p > 1$ için yakınsar.
 
 Hacim yarıçapın karesiyle küçüldüğü için toplam sonlu kalır. Yüzey alanı yarıçapın birinci kuvvetiyle küçülür; bu yeterince hızlı değildir.
 
+Aynı şey on katlarla daha açık görünür. $u = \log_{10} x$ alınırsa $dx = x \ln 10\,du$ olur ve her on katın katkısı:
+
+$$\frac{dV}{du} = \frac{\pi \ln 10}{x}, \qquad \frac{dS}{du} = 2\pi \ln 10 \sqrt{1 + \frac{1}{x^4}} \;\approx\; 2\pi \ln 10 \approx 14.47$$
+
+Borazan 1'den 10'a, 10'dan 100'e, 100'den 1000'e uzadıkça yüzey alanına her seferinde yaklaşık aynı miktar eklenir; sonsuz sayıda on kat olduğu için toplam sonsuzdur. Hacme eklenen miktar ise her on katta 10 kat küçülür ve toplam, geometrik dizi gibi sonlu kalır.
+
+## Animasyon
+
+Kamera borazanın içinden $x = 1$'den $x = 10^6$'ya ilerler. $x$ ekseni logaritmiktir ve dikey ölçek kamerayla birlikte büyür (sol üstteki etiket). $1/x$ eğrisi bu çizimde her on katta aynı görünür: borazan ne kadar ilerlenirse ilerlensin aynı şekilde incelerek devam eder, hiç bitmez. Kameranın geride bıraktığı kısım boyayla doludur. Alttaki grafik her on katın katkısıdır: alan çizgisi düz kalır, hacim çizgisi sıfıra iner.
+
 ## Boya paradoksu
 
 Gerçek boyanın sabit bir kalınlığı ($\varepsilon > 0$) vardır. Dış yüzeyi bu kalınlıkta boyamak için gereken hacim kabaca $\varepsilon \cdot S = \infty$ olur. İçi $\pi$ birim boyayla doldurulduğunda ise iç yüzey "boyanmış" olur, çünkü $x$ noktasındaki boya katmanı en fazla $1/x$ kalınlığındadır ve sıfıra gider.

@@ -1,6 +1,12 @@
 """Torricelli borazani (Cebrail'in borazani): y = 1/x egrisinin x >= 1 icin
 x ekseni etrafinda dondurulmesiyle olusan cismin hacmi sonlu, yuzey alani sonsuzdur.
 
+Animasyonda kamera borazan boyunca x = 1'den x = 10^6'ya ilerler. x ekseni
+logaritmiktir; dikey olcek kameranin bulundugu yerde yaricap hep ayni gorunecek
+sekilde buyur (olcek etiketi sol ustte). Boylece borazan her on katta ayni gorunur
+ve hic bitmez. Alttaki grafik her on katin katkisini gosterir: alan her on katta
+ayni miktar (2 pi ln 10) artar, hacmin katkisi her on katta 10 kat kuculur.
+
 Calistirma:  python solve.py          (PNG + GIF)
              python solve.py --no-gif (yalnizca PNG)
 """
@@ -16,11 +22,11 @@ from common import style as st  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "output"
 
-X_SHOW = 8.0          # cizimde gorunen uzunluk
-L_MAX = 1e6           # sayaclarin ulastigi ust sinir
-TILT = 0.3            # kesit elipslerinin yatay/dikey orani (egik bakis)
+U_MAX = 6.0           # kamera x = 10^6'ya kadar gider
+LEAD, SPAN = 0.8, 2.0  # pencere 2 on kat genisliginde; kamera soldan 0.8 on kat iceride
+TILT_U = 0.066        # kesit elipsinin yatay yari ekseni (u birimi / gorunen yaricap)
 MERIDIANS = 24
-SECTIONS = (1, 1.5, 2, 3, 4, 6)
+LN10 = np.log(10)
 
 
 # ------------------------------------------------------------ hesap
@@ -43,9 +49,15 @@ def lower_bound(L):
     return 2 * np.pi * np.log(L)
 
 
+def per_decade(u):
+    """u = log10 x basina katkilar: dV/du = pi ln10 / x, dS/du = 2 pi ln10 sqrt(1 + x^-4)."""
+    x = 10.0 ** u
+    return np.pi * LN10 / x, 2 * np.pi * LN10 * np.sqrt(1 + x ** -4.0)
+
+
 # ------------------------------------------------------------ zaman cizelgesi
 FORM = (0.0, 3.6)     # borazan donerek olusur
-GROW = (4.0, 16.0)    # L, 1'den 10^6'ya buyur
+TRAVEL = (4.0, 16.0)  # kamera x = 1'den 10^6'ya ilerler
 END = 20.0
 
 
@@ -55,10 +67,10 @@ def ease(x):
 
 
 def state(t):
+    """(donme orani, kameranin log10 konumu)"""
     turn = ease((t - FORM[0]) / (FORM[1] - FORM[0]))
-    g = ease((t - GROW[0]) / (GROW[1] - GROW[0]))
-    L = L_MAX ** g
-    return turn, L
+    uc = U_MAX * ease((t - TRAVEL[0]) / (TRAVEL[1] - TRAVEL[0]))
+    return turn, uc
 
 
 # ------------------------------------------------------------ cizim
@@ -76,65 +88,97 @@ def blank(ax):
         s.set_visible(False)
 
 
-def draw_horn(ax, turn, L, lw=1.0):
-    blank(ax)
-    ax.set_aspect("equal")
-    ax.set_xlim(0.55, X_SHOW + 0.25)
-    ax.set_ylim(-1.2, 1.2)
-    x = np.linspace(1, X_SHOW, 400)
-    r = 1 / x
-    fade = np.clip((X_SHOW - x) / 1.5, 0, 1)   # uca dogru silinir: sonsuza gider
+def tick_label(k):
+    return {0: "$1$", 1: "$10$"}.get(k, f"$10^{{{k}}}$")
 
-    # meridyenler: egri x ekseni etrafinda donerken
+
+def window(uc):
+    """Kamera once pencere icinde ilerler, sonra pencere onu izler."""
+    lo = max(0.0, uc - LEAD)
+    return lo, lo + SPAN
+
+
+def draw_horn(ax, turn, uc, lw=1.0, label_px=18, comma=False):
+    blank(ax)
+    lo, hi = window(uc)
+    ax.set_xlim(lo - 0.08, hi)
+    ax.set_ylim(-1.75, 1.45)
+    u = np.linspace(lo, hi, 500)
+    rd = 10.0 ** (lo - u)                    # gorunen yaricap (dikey olcek x 10^lo)
+    fade = np.clip((hi - u) / 0.45, 0, 1)    # sag kenarda silinir: devam ediyor
+    fs = st.pt(label_px)
+
+    # meridyenler (egri eksen etrafinda donerken)
     for k in range(MERIDIANS):
         th = 2 * np.pi * k / MERIDIANS
         if th > 2 * np.pi * turn + 1e-9:
             break
-        X = x + TILT * r * np.sin(th)
-        Y = r * np.cos(th)
-        ax.plot(X, Y, color=st.FAINT, lw=0.8 * lw, alpha=0.9)
+        ax.plot(u + TILT_U * rd * np.sin(th), rd * np.cos(th), color=st.FAINT,
+                lw=0.8 * lw, alpha=0.9)
 
-    # kesitler
-    for xs in SECTIONS:
-        th = np.linspace(0, 2 * np.pi * turn, 200)
-        rs = 1 / xs
-        ax.plot(xs + TILT * rs * np.sin(th), rs * np.cos(th), color=st.MUTED,
-                lw=1.1 * lw)
+    # kesitler: x = 1, 10^0.5, 10, ...
+    th = np.linspace(0, 2 * np.pi * turn, 160)
+    for us in np.arange(0, U_MAX + SPAN + 1, 0.5):
+        if lo <= us <= hi - 0.2:
+            r = 10.0 ** (lo - us)
+            a = float(np.clip((hi - us) / 0.45, 0, 1))
+            ax.plot(us + TILT_U * r * np.sin(th), r * np.cos(th), color=st.MUTED,
+                    lw=(1.2 if us == int(us) else 0.8) * lw, alpha=a)
 
-    # dis hat (ust ve alt)
+    # dis hat
     a = turn ** 0.5
     for sgn in (1, -1):
-        pts = np.column_stack([x, sgn * r])
-        for i in range(0, len(x) - 1, 8):
-            seg = pts[i:i + 9]
-            ax.plot(seg[:, 0], seg[:, 1], color=st.INK, lw=2.0 * lw,
+        for i in range(0, len(u) - 1, 10):
+            ax.plot(u[i:i + 11], sgn * rd[i:i + 11], color=st.INK, lw=2.0 * lw,
                     alpha=a * fade[i], solid_capstyle="butt")
 
-    # boya: ic hacim x = 1 .. min(L, X_SHOW)
-    xe = min(L, X_SHOW)
-    if xe > 1:
-        xf = np.linspace(1, xe, 300)
-        ax.fill_between(xf, -1 / xf, 1 / xf, color=st.INK, alpha=0.22, lw=0)
+    # boya: x = 1'den kameraya kadar ic hacim
+    if uc > 0:
+        uf = np.linspace(lo, uc, 200)
+        rf = 10.0 ** (lo - uf)
+        ax.fill_between(uf, -rf, rf, color=st.INK, alpha=0.22, lw=0)
+
+    # logaritmik x ekseni
+    ya = -1.3
+    ax.plot([lo, hi - 0.05], [ya, ya], color=st.MUTED, lw=1.0 * lw)
+    if uc > 0:
+        ax.plot([uc], [ya], marker="^", ms=7 * lw, color=st.INK, zorder=5)
+    ax.annotate("", xy=(hi, ya), xytext=(hi - 0.12, ya),
+                arrowprops=dict(arrowstyle="-|>", color=st.MUTED, lw=1.0 * lw))
+    for k in range(0, int(U_MAX + SPAN) + 2):
+        if lo - 0.01 <= k <= hi - 0.15:
+            ax.plot([k, k], [ya, ya - 0.07], color=st.MUTED, lw=1.0 * lw)
+            ax.text(k, ya - 0.14, tick_label(k), color=st.MUTED, fontsize=fs,
+                    ha="center", va="top")
+
+    # dikey olcek etiketi
+    ax.text(0.0, 1.0, f"dikey ölçek ×{fmt(10 ** lo, 0, comma)}", transform=ax.transAxes,
+            color=st.MUTED, fontsize=fs * 0.9, ha="left", va="top")
 
 
-def draw_graph(ax, L, lw=1.0, label_px=20):
+def draw_graph(ax, uc, lw=1.0, label_px=18, comma=False):
+    """Her on katin katkisi: alan sabit 2 pi ln10, hacim 10 kat azalir."""
     blank(ax)
-    ax.set_xlim(0.55, X_SHOW + 0.25)
-    ax.set_ylim(-0.4, 6.9)
-    x = np.linspace(1, X_SHOW, 400)
-    ax.plot([1, X_SHOW], [0, 0], color=st.MUTED, lw=1.0 * lw)
-    ax.plot([1, 1], [0, 6.6], color=st.MUTED, lw=1.0 * lw)
-    ax.plot(x, 2 * np.pi / x, color=st.MUTED, lw=1.8 * lw)
-    ax.plot(x, np.pi / x**2, color=st.INK, lw=2.2 * lw)
-    xe = min(L, X_SHOW)
-    if xe > 1:
-        xf = np.linspace(1, xe, 300)
-        ax.fill_between(xf, 0, 2 * np.pi / xf, color=st.MUTED, alpha=0.18, lw=0)
-        ax.fill_between(xf, 0, np.pi / xf**2, color=st.INK, alpha=0.30, lw=0)
+    lo, hi = window(uc)
+    ax.set_xlim(lo - 0.08, hi)
+    ax.set_ylim(-1.5, 23.5)
+    u = np.linspace(lo, hi, 400)
+    dv, ds = per_decade(u)
+    fade = np.clip((hi - u) / 0.45, 0, 1)
+    ax.plot([lo, hi], [0, 0], color=st.MUTED, lw=1.0 * lw)
+    for i in range(0, len(u) - 1, 10):
+        ax.plot(u[i:i + 11], ds[i:i + 11], color=st.MUTED, lw=1.8 * lw, alpha=fade[i])
+        ax.plot(u[i:i + 11], dv[i:i + 11], color=st.INK, lw=2.2 * lw, alpha=fade[i])
+    if uc > 0:
+        uf = np.linspace(lo, uc, 200)
+        dvf, dsf = per_decade(uf)
+        ax.fill_between(uf, 0, dsf, color=st.MUTED, alpha=0.18, lw=0)
+        ax.fill_between(uf, 0, dvf, color=st.INK, alpha=0.32, lw=0)
     fs = st.pt(label_px)
-    ax.text(2.35, 2 * np.pi / 2.35 + 0.35, r"$2\pi/x$", color=st.MUTED, fontsize=fs)
-    ax.text(1.55, np.pi / 1.55**2 + 0.25, r"$\pi/x^2$", color=st.INK, fontsize=fs)
-    ax.text(X_SHOW + 0.05, -0.35, r"$x$", color=st.MUTED, fontsize=fs * 0.9)
+    ax.text(lo + 0.9, 15.6, f"alan: her on katta +{fmt(2 * np.pi * LN10, 2, comma)}", color=st.MUTED,
+            fontsize=fs, va="bottom")
+    ax.text(lo + 0.9, 1.4, "hacim: her on katta 10 kat azalır", color=st.INK,
+            fontsize=fs, va="bottom")
 
 
 def readout_text(L, comma=False):
@@ -142,7 +186,7 @@ def readout_text(L, comma=False):
             f"      $S$ = {fmt(surface(L), 2, comma)}")
 
 
-def right_column(fig):
+def right_column(fig, comma=False):
     col = st.Column(fig)
     col.title("Torricelli borazanı", "Sonlu hacim, sonsuz yüzey alanı")
     col.step(1, "Cisim",
@@ -157,15 +201,16 @@ def right_column(fig):
              ["S = 2π ∫ (1/x) √(1 + 1/x⁴) dx. Kök 1'den büyük olduğundan",
               "alan, 2π ∫ dx/x integraliyle alttan sınırlanır."],
              [r"$S(L) > 2\pi\,\ln L \;\to\; \infty$"])
-    col.step(4, "Neden",
-             ["Hacim r² ile, alan r ile küçülür. ∫ dx/xᵖ yalnızca",
-              "p > 1 için yakınsar: hacimde p = 2, alanda p = 1."])
+    col.step(4, "Her on katta",
+             [f"Alan her on katta aynı miktar artar: 2π ln 10 ≈ {fmt(2 * np.pi * LN10, 2, comma)}.",
+              "Hacmin katkısı ise her on katta 10 kat küçülür."],
+             [r"$V \approx \sum\, 10^{-k} < \infty, \quad S \approx \sum\, " + fmt(2 * np.pi * LN10, 2, comma).replace(",", "{,}") + r" = \infty$"])
     return col
 
 
 # ------------------------------------------------------------ duzen
-HORN_BOX = (80, 120, 800, 420)
-GRAPH_BOX = (80, 470, 800, 790)
+HORN_BOX = (80, 110, 800, 470)
+GRAPH_BOX = (80, 500, 800, 790)
 
 
 def layout(fig):
@@ -176,36 +221,34 @@ def layout(fig):
     return ah, ag, ro
 
 
-def render_factory(ah, ag, ro, comma=False):
+def render_factory(ah, ag, ro, comma=False, lw=1.0, label_px=18):
     def render(t):
-        turn, L = state(t)
-        draw_horn(ah, turn, L)
-        draw_graph(ag, L)
-        ro.set_text(readout_text(L, comma))
-        ro.set_alpha(ease((t - GROW[0] + 0.3) / 0.8))
+        turn, uc = state(t)
+        draw_horn(ah, turn, uc, lw, label_px, comma)
+        draw_graph(ag, uc, lw, label_px, comma)
+        ro.set_text(readout_text(10 ** uc, comma))
+        ro.set_alpha(ease((t - TRAVEL[0] + 0.3) / 0.8))
     return render
 
 
 def main():
     for L in (10, 1e3, 1e6):
-        print(f"L = {L:>9.0f}   V = {volume(L):.6f}   S = {surface(L):.4f}"
-              f"   2pi ln L = {lower_bound(L):.4f}")
+        print(f"x = {L:>9.0f}   V = {volume(L):.6f}   S = {surface(L):.4f}"
+              f"   2pi ln x = {lower_bound(L):.4f}")
+    print(f"alan / on kat = 2 pi ln 10 = {2 * np.pi * LN10:.4f}")
 
     fig = st.canvas()
     ah, ag, ro = layout(fig)
-    col = right_column(fig)
-    col.y += 16
-    col.note(f"L = 10⁶ için V = {volume(L_MAX):.5f}, S = {surface(L_MAX):.2f}")
+    right_column(fig)
     render = render_factory(ah, ag, ro)
-    render(END)
+    render(9.0)   # kamera yolun ortasinda
     st.save_png(fig, OUT / "gabriels-horn.png")
 
     if "--no-gif" in sys.argv:
         return
     fps = 10
-    frames = int(END * fps)
-    st.save_gif(fig, lambda i: render(i / fps), frames, OUT / "gabriels-horn.gif",
-                fps=fps, dpi=60)
+    st.save_gif(fig, lambda i: render(i / fps), int(END * fps),
+                OUT / "gabriels-horn.gif", fps=fps, dpi=60)
 
 
 if __name__ == "__main__":
