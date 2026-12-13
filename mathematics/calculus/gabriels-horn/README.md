@@ -60,15 +60,19 @@ $\int_1^\infty x^{-p}\,dx$ yalnızca $p > 1$ için yakınsar.
 
 Hacim yarıçapın karesiyle küçüldüğü için toplam sonlu kalır. Yüzey alanı yarıçapın birinci kuvvetiyle küçülür; bu yeterince hızlı değildir.
 
-Aynı şey on katlarla daha açık görünür. $u = \log_{10} x$ alınırsa $dx = x \ln 10\,du$ olur ve her on katın katkısı:
+Aynı şey on katlarla daha açık görünür. $u = \log_{10} x$ alınırsa $dx = x \ln 10\,du$ olur. Birim on kat başına katkı yoğunluğu:
 
 $$\frac{dV}{du} = \frac{\pi \ln 10}{x}, \qquad \frac{dS}{du} = 2\pi \ln 10 \sqrt{1 + \frac{1}{x^4}} \;\approx\; 2\pi \ln 10 \approx 14.47$$
 
-Boru 1'den 10'a, 10'dan 100'e, 100'den 1000'e uzadıkça yüzey alanına her seferinde yaklaşık aynı miktar eklenir; sonsuz sayıda on kat olduğu için toplam sonsuzdur. Hacme eklenen miktar ise her on katta 10 kat küçülür ve toplam, geometrik dizi gibi sonlu kalır.
+Boru 1'den 10'a, 10'dan 100'e, 100'den 1000'e uzadıkça yüzey alanına her seferinde yaklaşık aynı miktar eklenir; sonsuz sayıda on kat olduğu için toplam sonsuzdur. Hacme eklenen miktar ise her on katta 10 kat küçülür. $[10^k, 10^{k+1}]$ aralıklarının gerçek katkıları:
+
+$$\Delta V_k = 0.9\pi \cdot 10^{-k}, \qquad \Delta S_k > 2\pi \ln 10$$
+
+Hacim katkıları bir geometrik seri oluşturur: $\sum_{k \geq 0} 0.9\pi \cdot 10^{-k} = \pi$. Alan için $n \geq 1$ olmak üzere $S(10^n) > n \cdot 2\pi \ln 10$ olur ve bu sınır sonsuza gider.
 
 ## Animasyon
 
-Kamera borunun içinden $x = 1$'den $x = 10^6$'ya ilerler. $x$ ekseni logaritmiktir ve dikey ölçek kamerayla birlikte büyür (sol üstteki etiket). $1/x$ eğrisi bu çizimde her on katta aynı görünür: Boru ne kadar ilerlenirse ilerlensin aynı şekilde incelerek devam eder, hiç bitmez. Kameranın geride bıraktığı kısım boyayla doludur. Alttaki grafik her on katın katkısıdır: Alan çizgisi düz kalır, hacim çizgisi sıfıra iner.
+Kamera boru boyunca $x = 1$'den $x = 10^6$'ya ilerler. $x$ ekseni logaritmiktir ve dikey ölçek kamerayla birlikte büyür (sol üstteki etiket). $1/x$ eğrisi bu çizimde her on katta aynı görünür: Boru boyunca ne kadar ilerlenirse ilerlensin boru aynı şekilde incelerek devam eder ve hiç bitmez. Kameranın geride bıraktığı kısım boyayla doludur. Alttaki grafik birim on kat başına katkı yoğunluğudur: Alan çizgisi düz kalır, hacim çizgisi sıfıra iner.
 
 ## Boya paradoksu
 
@@ -125,7 +129,7 @@ theorem surface_lintegral_eq_top :
         ENNReal.ofReal (2 * π * (1 / x) * Real.sqrt (1 + (1 / x ^ 2) ^ 2))) = ⊤
 ```
 
-Üçü de yalnızca Lean'in standart aksiyomlarına (`propext`, `Classical.choice`, `Quot.sound`) dayanır; `sorry` yoktur. İntegrandlar hacim ve dönel yüzey alanı formüllerinden $r(x) = 1/x$ ve $(r'(x))^2 = (1/x^2)^2$ yazılarak elde edilmiştir. Mathlib'de dönel yüzey alanının geometrik bir tanımı olmadığı için bu formüller tanım olarak alınır; ispatlanan, bu integrallerin değeridir. Türevin kendisi ayrıca `deriv_radius` lemmasında ispatlanır.
+Üçü de yalnızca Lean'in standart aksiyomlarına (`propext`, `Classical.choice`, `Quot.sound`) dayanır; `sorry` yoktur. İntegrandlar hacim ve dönel yüzey alanı formüllerinden $r(x) = 1/x$ ve $(r'(x))^2 = (1/x^2)^2$ yazılarak elde edilmiştir. Hacim ve yüzey alanı tek değişkenli integral formülleriyle tanımlanır. Mathlib'de dönel yüzey alanının geometrik bir tanımı olmadığı için yüzey alanı formülü tanım olarak alınır. Hacim formülünün cismin üç boyutlu ölçüsüne eşit olduğu ise ayrıca ispatlanmaz. İspatlanan, bu integrallerin değeridir. Türevin kendisi ayrıca `deriv_radius` lemmasında ispatlanır.
 
 Sürümler: Lean 4.36.0, Mathlib v4.36.0, Julia 1.13.5.
 
@@ -146,4 +150,4 @@ P. Mancosu, E. Vailati, "Torricelli's Infinitely Long Solid and Its Philosophica
 
 ---
 
-**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges: for a horn cut at length $L > 1$ the surface area exceeds $2\pi \ln L$. Every factor of ten in length adds more than $2\pi \ln 10 \approx 14.47$ to the area, while the volume added shrinks tenfold. `solve.py` draws the horn on a logarithmic axis, plots these per-decade contributions, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\operatorname{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \operatorname{arsinh} 1)$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
+**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges: for the horn cut at $x = L > 1$ the surface area exceeds $2\pi \ln L$. Every tenfold increase in $x$ adds more than $2\pi \ln 10 \approx 14.47$ to the area, while the volume added shrinks tenfold. `solve.py` draws the horn on a logarithmic axis, plots these per-decade contributions, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\operatorname{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \operatorname{arsinh} 1)$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.

@@ -203,7 +203,7 @@ def right_column(fig, comma=False):
              [r"$r(x) = 1/x, \quad x \geq 1$"])
     col.step(2, "Hacim",
              ["Kesit alanları π/x² toplanır: V = π ∫ x⁻² dx.",
-              "1'den L'ye integral sonlu bir değere yakınsar."],
+              "L → ∞ iken integral sonlu bir değere yakınsar."],
              [r"$V(L) = \pi\,(1 - 1/L) \;\to\; \pi$"])
     col.step(3, "Yüzey alanı",
              ["S = 2π ∫ (1/x) √(1 + 1/x⁴) dx. Kök 1'den büyük olduğundan",
@@ -212,7 +212,8 @@ def right_column(fig, comma=False):
     col.step(4, "Her on katta",
              [f"Alan her on katta 2π ln 10 değerinden (≈ {fmt(2 * np.pi * LN10, 2, comma)}) fazla artar.",
               "Hacmin katkısı ise her on katta 10 kat küçülür."],
-             [r"$V = \sum_{k \geq 0} " + fmt(0.9, 1, comma).replace(",", "{,}") + r"\pi \cdot 10^{-k} = \pi, \quad S(10^n) > n \cdot 2\pi\,\ln 10 \;\to\; \infty$"])
+             [r"$V = \sum\, " + fmt(0.9, 1, comma).replace(",", "{,}") + r"\pi \cdot 10^{-k} = \pi \qquad (k \geq 0)$",
+              r"$S(10^n) > n \cdot 2\pi\,\ln 10 \;\to\; \infty \qquad (n \geq 1)$"])
     return col
 
 
