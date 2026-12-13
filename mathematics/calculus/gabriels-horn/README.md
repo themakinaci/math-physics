@@ -1,12 +1,12 @@
-# Torricelli borazanı (Cebrail'in borazanı)
+# Cebrail'in Borusu
 
-![Torricelli borazanı](output/gabriels-horn.png)
+![Cebrail'in Borusu](output/gabriels-horn.png)
 
 ## Problem
 
 İçi sonlu miktarda boyayla doldurulabilen, ama dış yüzeyi hiçbir sonlu miktardaki boyayla kaplanamayan bir cisim olabilir mi?
 
-Evangelista Torricelli bu cismi 1641'de inceledi ve 1644'te *Opera geometrica* içinde yayımladı. İntegral hesabı henüz yoktu; hacmi Cavalieri'nin bölünmezler yöntemiyle buldu. Sonsuz uzunlukta ama sonlu hacimli bir cisim, dönemin filozoflarını uzun süre meşgul etti.
+Evangelista Torricelli bu cismi 1641'de inceledi ve 1644'te *Opera geometrica* içinde yayımladı. İntegral hesabı henüz yoktu; hacmi Cavalieri'nin bölünmezler yöntemiyle buldu. Sonsuz uzunlukta ama sonlu hacimli bir cismin varlığı dönemin filozoflarını uzun süre meşgul etti.
 
 ## Cisim
 
@@ -14,7 +14,7 @@ $y = 1/x$ eğrisi, $x \geq 1$ için $x$ ekseni etrafında döndürülür. $x$ no
 
 $$r(x) = \frac{1}{x}$$
 
-olan bir dairedir. Ağız yarıçapı 1'dir; borazan sonsuza uzanır ve incelir, ama ekseni hiçbir zaman kesmez.
+olan bir dairedir. Ağız yarıçapı 1'dir; boru sonsuza uzanır ve incelir, ama ekseni hiçbir zaman kesmez.
 
 ## Hacim: sonlu
 
@@ -64,17 +64,17 @@ Aynı şey on katlarla daha açık görünür. $u = \log_{10} x$ alınırsa $dx 
 
 $$\frac{dV}{du} = \frac{\pi \ln 10}{x}, \qquad \frac{dS}{du} = 2\pi \ln 10 \sqrt{1 + \frac{1}{x^4}} \;\approx\; 2\pi \ln 10 \approx 14.47$$
 
-Borazan 1'den 10'a, 10'dan 100'e, 100'den 1000'e uzadıkça yüzey alanına her seferinde yaklaşık aynı miktar eklenir; sonsuz sayıda on kat olduğu için toplam sonsuzdur. Hacme eklenen miktar ise her on katta 10 kat küçülür ve toplam, geometrik dizi gibi sonlu kalır.
+Boru 1'den 10'a, 10'dan 100'e, 100'den 1000'e uzadıkça yüzey alanına her seferinde yaklaşık aynı miktar eklenir; sonsuz sayıda on kat olduğu için toplam sonsuzdur. Hacme eklenen miktar ise her on katta 10 kat küçülür ve toplam, geometrik dizi gibi sonlu kalır.
 
 ## Animasyon
 
-Kamera borazanın içinden $x = 1$'den $x = 10^6$'ya ilerler. $x$ ekseni logaritmiktir ve dikey ölçek kamerayla birlikte büyür (sol üstteki etiket). $1/x$ eğrisi bu çizimde her on katta aynı görünür: borazan ne kadar ilerlenirse ilerlensin aynı şekilde incelerek devam eder, hiç bitmez. Kameranın geride bıraktığı kısım boyayla doludur. Alttaki grafik her on katın katkısıdır: alan çizgisi düz kalır, hacim çizgisi sıfıra iner.
+Kamera borunun içinden $x = 1$'den $x = 10^6$'ya ilerler. $x$ ekseni logaritmiktir ve dikey ölçek kamerayla birlikte büyür (sol üstteki etiket). $1/x$ eğrisi bu çizimde her on katta aynı görünür: boru ne kadar ilerlenirse ilerlensin aynı şekilde incelerek devam eder, hiç bitmez. Kameranın geride bıraktığı kısım boyayla doludur. Alttaki grafik her on katın katkısıdır: alan çizgisi düz kalır, hacim çizgisi sıfıra iner.
 
 ## Boya paradoksu
 
 Gerçek boyanın sabit bir kalınlığı ($\varepsilon > 0$) vardır. Dış yüzeyi bu kalınlıkta boyamak için gereken hacim kabaca $\varepsilon \cdot S = \infty$ olur. İçi $\pi$ birim boyayla doldurulduğunda ise iç yüzey "boyanmış" olur, çünkü $x$ noktasındaki boya katmanı en fazla $1/x$ kalınlığındadır ve sıfıra gider.
 
-Bir ince nokta: sabit kalınlıkta boya, sonsuz uzunluktaki her cismi (silindir dahil) boyamak için sonsuz boya ister. Borazana özgü olan, kalınlığı sıfır olan matematiksel yüzeyin bile alanının sonsuz olmasıdır.
+Bir ince nokta: sabit kalınlıkta boya, sonsuz uzunluktaki her cismi (silindir dahil) boyamak için sonsuz boya ister. Boruya özgü olan, kalınlığı sıfır olan matematiksel yüzeyin bile alanının sonsuz olmasıdır.
 
 ## Sayısal kontrol
 
@@ -97,7 +97,7 @@ Hacim $\pi$'ye yerleşir, yüzey alanı $2\pi \ln L$ ile birlikte büyümeye dev
 Aynı sonuçlar ikinci bir dilde, farklı yöntemlerle hesaplanır:
 
 - Symbolics ile $r'(x) = -1/x^2$ türevi alınır ve yüzey alanı integrandının $2\pi r\sqrt{1 + (r')^2}$ formülünden geldiği gösterilir.
-- Kapalı formülün türevi integranda eşitlenir. Symbolics, $\sqrt{x^4}$ ifadesini $x > 0$ bilgisi olmadan $x^2$'ye indiremediği için fark sembolik olarak sıfıra inmez; sekiz noktada sayısal olarak denetlenir (en büyük fark $1.4 \times 10^{-17}$).
+- Kapalı formülün türevi integranda eşitlenir. Symbolics $x > 0$ bilgisi olmadan $\sqrt{x^4}$ ifadesini $x^2$'ye indiremediği için fark sembolik olarak sıfıra inmez; sekiz noktada sayısal olarak denetlenir (en büyük fark $1.4 \times 10^{-17}$).
 - Kapalı formül, QuadGK sayısal integraliyle karşılaştırılır (en büyük fark $1.4 \times 10^{-14}$).
 
 ```
@@ -146,4 +146,4 @@ P. Mancosu, E. Vailati, "Torricelli's Infinitely Long Solid and Its Philosophica
 
 ---
 
-**English.** Gabriel's horn (Torricelli's trumpet) is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges, bounded below by $2\pi \ln L$. `solve.py` draws the horn, compares $\pi/x^2$ with $2\pi/x$, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\operatorname{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \operatorname{arsinh} 1)$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
+**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges, bounded below by $2\pi \ln L$. `solve.py` draws the horn, compares $\pi/x^2$ with $2\pi/x$, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\operatorname{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \operatorname{arsinh} 1)$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.

@@ -1,4 +1,4 @@
-# Torricelli borazani (r(x) = 1/x, x >= 1): hacim ve yuzey alani hesabi.
+# Cebrail'in Borusu (r(x) = 1/x, x >= 1): hacim ve yuzey alani hesabi.
 # Symbolics ile turev ve kapali formul dogrulamasi, QuadGK ile sayisal karsilastirma.
 # Calistirma: julia --project=. solve.jl
 

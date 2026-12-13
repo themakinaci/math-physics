@@ -8,7 +8,7 @@ Matematik ve fizik problemlerinin Python ve C ile çözümleri. Her problem kend
 
 | Konu | Problem | Dil |
 |---|---|---|
-| Analiz | [Torricelli borazanı](mathematics/calculus/gabriels-horn) | Python |
+| Analiz | [Cebrail'in Borusu](mathematics/calculus/gabriels-horn) | Python |
 | Geometri | [Johnson teoremi](mathematics/geometry/johnson-theorem) | Python |
 | Fraktallar | [Barnsley eğreltiotu](mathematics/fractals/barnsley-fern) | Python |
 | Fillotaksi | [Vogel modeli](mathematics/phyllotaxis/vogel-model) | Python |

@@ -1,4 +1,4 @@
--- Torricelli borazani (r(x) = 1/x, x >= 1): sonlu hacim ve sonsuz yuzey alani.
+-- Cebrail'in Borusu (r(x) = 1/x, x >= 1): sonlu hacim ve sonsuz yuzey alani.
 -- Lean 4 ve Mathlib ile bicimsel ispatlar.
 -- Derleme: lake build
 

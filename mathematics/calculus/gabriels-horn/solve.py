@@ -1,9 +1,9 @@
-"""Torricelli borazani (Cebrail'in borazani): y = 1/x egrisinin x >= 1 icin
+"""Cebrail'in Borusu: y = 1/x egrisinin x >= 1 icin
 x ekseni etrafinda dondurulmesiyle olusan cismin hacmi sonlu, yuzey alani sonsuzdur.
 
-Animasyonda kamera borazan boyunca x = 1'den x = 10^6'ya ilerler. x ekseni
+Animasyonda kamera boru boyunca x = 1'den x = 10^6'ya ilerler. x ekseni
 logaritmiktir; dikey olcek kameranin bulundugu yerde yaricap hep ayni gorunecek
-sekilde buyur (olcek etiketi sol ustte). Boylece borazan her on katta ayni gorunur
+sekilde buyur (olcek etiketi sol ustte). Boylece boru her on katta ayni gorunur
 ve hic bitmez. Alttaki grafik her on katin katkisini gosterir: alan her on katta
 ayni miktar (2 pi ln 10) artar, hacmin katkisi her on katta 10 kat kuculur.
 
@@ -56,7 +56,7 @@ def per_decade(u):
 
 
 # ------------------------------------------------------------ zaman cizelgesi
-FORM = (0.0, 3.6)     # borazan donerek olusur
+FORM = (0.0, 3.6)     # boru donerek olusur
 TRAVEL = (4.0, 16.0)  # kamera x = 1'den 10^6'ya ilerler
 END = 20.0
 
@@ -188,7 +188,7 @@ def readout_text(L, comma=False):
 
 def right_column(fig, comma=False):
     col = st.Column(fig)
-    col.title("Torricelli borazanı", "Sonlu hacim, sonsuz yüzey alanı")
+    col.title("Cebrail'in Borusu", "Sonlu hacim, sonsuz yüzey alanı")
     col.step(1, "Cisim",
              ["y = 1/x eğrisi, x ≥ 1 için x ekseni etrafında döndürülür.",
               "Kesitler 1/x yarıçaplı dairelerdir."],
