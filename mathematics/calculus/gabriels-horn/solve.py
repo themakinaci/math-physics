@@ -181,10 +181,10 @@ def draw_graph(ax, uc, lw=1.0, label_px=18, comma=False):
         ax.fill_between(uf, 0, dsf, color=st.MUTED, alpha=0.18, lw=0)
         ax.fill_between(uf, 0, dvf, color=st.INK, alpha=0.32, lw=0)
     fs = st.pt(label_px)
-    ax.text(lo + 0.9, 15.6, "alan: her on katta 2π ln 10 değerinden fazla", color=st.MUTED,
-            fontsize=fs, va="bottom")
-    ax.text(lo + 0.9, 1.4, "hacim: her on katta 10 kat azalır", color=st.INK,
-            fontsize=fs, va="bottom")
+    ax.text(hi - 0.05, 15.6, "alan: her on katta 2π ln 10 değerinden fazla", color=st.MUTED,
+            fontsize=fs, va="bottom", ha="right")
+    ax.text(hi - 0.05, 1.4, "hacim: her on katta 10 kat azalır", color=st.INK,
+            fontsize=fs, va="bottom", ha="right")
 
 
 def readout_text(L, comma=False):
