@@ -233,8 +233,8 @@ def render_factory(ah, ag, ro, comma=False, lw=1.0, label_px=18):
 
 def main():
     for L in (10, 1e3, 1e6):
-        print(f"x = {L:>9.0f}   V = {volume(L):.6f}   S = {surface(L):.4f}"
-              f"   2pi ln x = {lower_bound(L):.4f}")
+        print(f"L = {L:>9.0f}   V = {volume(L):.6f}   S = {surface(L):.4f}"
+              f"   2pi ln L = {lower_bound(L):.4f}")
     print(f"alan / on kat = 2 pi ln 10 = {2 * np.pi * LN10:.4f}")
 
     fig = st.canvas()

@@ -36,6 +36,18 @@ $$S(L) > 2\pi \int_1^{L} \frac{dx}{x} = 2\pi \ln L$$
 
 $L \to \infty$ iken $\ln L \to \infty$, dolayısıyla $S = \infty$.
 
+### Kapalı formül
+
+$t = x^2$ dönüşümüyle integralin ilkel fonksiyonu bulunur:
+
+$$\int \frac{1}{x}\sqrt{1 + \frac{1}{x^4}}\,dx = \frac{1}{2}\left(\operatorname{arsinh}(x^2) - \frac{\sqrt{x^4 + 1}}{x^2}\right) + C$$
+
+$$S(L) = \pi\left(\operatorname{arsinh}(L^2) - \frac{\sqrt{L^4 + 1}}{L^2} + \sqrt{2} - \operatorname{arsinh} 1\right)$$
+
+Büyük $L$ için $\operatorname{arsinh}(L^2) \approx \ln(2L^2)$ olduğundan alan ile alt sınır arasındaki fark bir sabite yerleşir:
+
+$$\lim_{L \to \infty}\left(S(L) - 2\pi \ln L\right) = \pi\left(\ln 2 - 1 + \sqrt{2} - \operatorname{arsinh} 1\right) \approx 0.70996$$
+
 ## Neden
 
 $\int_1^\infty x^{-p}\,dx$ yalnızca $p > 1$ için yakınsar.
@@ -78,11 +90,54 @@ Hacim $\pi$'ye yerleşir, yüzey alanı $2\pi \ln L$ ile birlikte büyümeye dev
 
 ![Animasyon](output/gabriels-horn.gif)
 
+## Bağımsız doğrulama
+
+### Julia (`julia/solve.jl`)
+
+Aynı sonuçlar ikinci bir dilde, farklı yöntemlerle hesaplanır:
+
+- Symbolics ile $r'(x) = -1/x^2$ türevi alınır ve yüzey alanı integrandının $2\pi r\sqrt{1 + (r')^2}$ formülünden geldiği gösterilir.
+- Kapalı formülün türevi integranda eşitlenir. Symbolics, $\sqrt{x^4}$ ifadesini $x > 0$ bilgisi olmadan $x^2$'ye indiremediği için fark sembolik olarak sıfıra inmez; sekiz noktada sayısal olarak denetlenir (en büyük fark $1.4 \times 10^{-17}$).
+- Kapalı formül, QuadGK sayısal integraliyle karşılaştırılır (en büyük fark $1.4 \times 10^{-14}$).
+
+```
+        L |         V(L) |     S(L) kapali |     S(L) QuadGK |       2 pi ln L |   S - 2 pi ln L
+       10 |   2.82743339 |   15.1774498748 |   15.1774498748 |   14.4675688248 |    0.7098810500
+     1000 |   3.13845106 |   44.1126660633 |   44.1126660633 |   43.4027064745 |    0.7099595888
+  1000000 |   3.14158951 |   87.5153725378 |   87.5153725378 |   86.8054129490 |    0.7099595888
+```
+
+### Lean 4 (`lean/GabrielsHorn.lean`)
+
+İki sonuç Mathlib ile biçimsel olarak ispatlanır; ispatlar bilgisayar tarafından denetlenir:
+
+```lean
+theorem volume_eq :
+    (∫ x in Set.Ioi (1:ℝ), π * (1 / x) ^ 2) = π
+
+theorem surface_not_integrable :
+    ¬ MeasureTheory.IntegrableOn
+        (fun x : ℝ => 2 * π * (1 / x) * Real.sqrt (1 + (1 / x ^ 2) ^ 2))
+        (Set.Ioi 1)
+
+theorem surface_lintegral_eq_top :
+    (∫⁻ x in Set.Ioi (1:ℝ),
+        ENNReal.ofReal (2 * π * (1 / x) * Real.sqrt (1 + (1 / x ^ 2) ^ 2))) = ⊤
+```
+
+Üçü de yalnızca Lean'in standart aksiyomlarına (`propext`, `Classical.choice`, `Quot.sound`) dayanır; `sorry` yoktur. Integrandlar hacim ve dönel yüzey alanı formüllerinden $r(x) = 1/x$ ve $(r'(x))^2 = (1/x^2)^2$ yazılarak elde edilmiştir. Mathlib'de dönel yüzey alanının geometrik bir tanımı olmadığı için bu formüller tanım olarak alınır; ispatlanan, bu integrallerin değeridir. Türevin kendisi ayrıca `deriv_radius` lemmasında ispatlanır.
+
+Sürümler: Lean 4.36.0, Mathlib v4.36.0, Julia 1.13.5.
+
 ## Çalıştırma
 
 ```
 python solve.py            # PNG ve GIF
 python solve.py --no-gif   # yalnızca PNG
+
+cd julia && julia --project=. -e 'using Pkg; Pkg.instantiate()' && julia --project=. solve.jl
+
+cd lean && lake exe cache get && lake build
 ```
 
 ## Kaynak
@@ -91,4 +146,4 @@ P. Mancosu, E. Vailati, "Torricelli's Infinitely Long Solid and Its Philosophica
 
 ---
 
-**English.** Gabriel's horn (Torricelli's trumpet) is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges, bounded below by $2\pi \ln L$. `solve.py` draws the horn, compares $\pi/x^2$ with $2\pi/x$, and computes both quantities up to $L = 10^6$.
+**English.** Gabriel's horn (Torricelli's trumpet) is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges, bounded below by $2\pi \ln L$. `solve.py` draws the horn, compares $\pi/x^2$ with $2\pi/x$, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\operatorname{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \operatorname{arsinh} 1)$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
