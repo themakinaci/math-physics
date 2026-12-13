@@ -113,7 +113,10 @@ def draw_horn(ax, turn, uc, lw=1.0, label_px=18, comma=False):
         th = 2 * np.pi * k / MERIDIANS
         if th > 2 * np.pi * turn + 1e-9:
             break
-        ax.plot(u + TILT_U * rd * np.sin(th), rd * np.cos(th), color=st.FAINT,
+        X = u + TILT_U * rd * np.sin(th)
+        if lo > 0:                       # pencerenin sol kesiminden tasan uclar
+            X = np.where(X < lo, np.nan, X)
+        ax.plot(X, rd * np.cos(th), color=st.FAINT,
                 lw=0.8 * lw, alpha=0.9)
 
     # kesitler: x = 1, 10^0.5, 10, ...
@@ -122,7 +125,10 @@ def draw_horn(ax, turn, uc, lw=1.0, label_px=18, comma=False):
         if lo <= us <= hi - 0.2:
             r = 10.0 ** (lo - us)
             a = float(np.clip((hi - us) / 0.45, 0, 1))
-            ax.plot(us + TILT_U * r * np.sin(th), r * np.cos(th), color=st.MUTED,
+            X = us + TILT_U * r * np.sin(th)
+            if lo > 0:
+                X = np.where(X < lo, np.nan, X)
+            ax.plot(X, r * np.cos(th), color=st.MUTED,
                     lw=(1.2 if us == int(us) else 0.8) * lw, alpha=a)
 
     # dis hat
@@ -175,14 +181,16 @@ def draw_graph(ax, uc, lw=1.0, label_px=18, comma=False):
         ax.fill_between(uf, 0, dsf, color=st.MUTED, alpha=0.18, lw=0)
         ax.fill_between(uf, 0, dvf, color=st.INK, alpha=0.32, lw=0)
     fs = st.pt(label_px)
-    ax.text(lo + 0.9, 15.6, f"alan: her on katta ≈ +{fmt(2 * np.pi * LN10, 2, comma)}", color=st.MUTED,
+    ax.text(lo + 0.9, 15.6, f"alan: her on katta en az {fmt(2 * np.pi * LN10, 2, comma)}", color=st.MUTED,
             fontsize=fs, va="bottom")
     ax.text(lo + 0.9, 1.4, "hacim: her on katta 10 kat azalır", color=st.INK,
             fontsize=fs, va="bottom")
 
 
 def readout_text(L, comma=False):
-    return (f"$L$ = {fmt(L, 0, comma)}      $V$ = {fmt(volume(L), 4, comma)}"
+    digits = 2 if L < 10 else (1 if L < 100 else 0)
+    L = round(L, digits)     # V ve S ekranda gorunen L ile hesaplanir
+    return (f"$L$ = {fmt(L, digits, comma)}      $V$ = {fmt(volume(L), 4, comma)}"
             f"      $S$ = {fmt(surface(L), 2, comma)}")
 
 
@@ -200,11 +208,12 @@ def right_column(fig, comma=False):
     col.step(3, "Yüzey alanı",
              ["S = 2π ∫ (1/x) √(1 + 1/x⁴) dx. Kök 1'den büyük olduğundan",
               "alan, 2π ∫ dx/x integraliyle alttan sınırlanır."],
-             [r"$S(L) > 2\pi\,\ln L \;\to\; \infty$"])
+             [r"$S(L) > 2\pi\,\ln L \;\to\; \infty \qquad (L > 1)$"])
     col.step(4, "Her on katta",
-             [f"Alan her on katta yaklaşık aynı miktar artar: 2π ln 10 ≈ {fmt(2 * np.pi * LN10, 2, comma)}.",
+             [f"Alan her on katta en az 2π ln 10 ≈ {fmt(2 * np.pi * LN10, 2, comma)} artar.",
               "Hacmin katkısı ise her on katta 10 kat küçülür."],
-             [r"$V \approx \sum\, 10^{-k} < \infty, \quad S \approx \sum\, " + fmt(2 * np.pi * LN10, 2, comma).replace(",", "{,}") + r" = \infty$"])
+             [r"$V = \sum_{k \geq 0} " + fmt(0.9, 1, comma).replace(",", "{,}") + r"\pi \cdot 10^{-k} = \pi, \quad S > \sum\, "
+              + fmt(2 * np.pi * LN10, 2, comma).replace(",", "{,}") + r" = \infty$"])
     return col
 
 

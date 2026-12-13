@@ -4,7 +4,7 @@
 
 ## Problem
 
-İçi sonlu miktarda boyayla doldurulabilen, ama dış yüzeyi hiçbir sonlu miktardaki boyayla kaplanamayan bir cisim olabilir mi?
+İçi sonlu miktarda boyayla doldurulabilen ama dış yüzeyi hiçbir sonlu miktardaki boyayla kaplanamayan bir cisim olabilir mi?
 
 Evangelista Torricelli bu cismi 1641'de inceledi ve 1644'te *Opera geometrica* içinde yayımladı. İntegral hesabı henüz yoktu; hacmi Cavalieri'nin bölünmezler yöntemiyle buldu. Sonsuz uzunlukta ama sonlu hacimli bir cismin varlığı dönemin filozoflarını uzun süre meşgul etti.
 
@@ -14,7 +14,7 @@ $y = 1/x$ eğrisi, $x \geq 1$ için $x$ ekseni etrafında döndürülür. $x$ no
 
 $$r(x) = \frac{1}{x}$$
 
-olan bir dairedir. Ağız yarıçapı 1'dir; boru sonsuza uzanır ve incelir, ama ekseni hiçbir zaman kesmez.
+olan bir dairedir. Ağız yarıçapı 1'dir; boru sonsuza uzanır ve incelir ama ekseni hiçbir zaman kesmez.
 
 ## Hacim: sonlu
 
@@ -68,13 +68,13 @@ Boru 1'den 10'a, 10'dan 100'e, 100'den 1000'e uzadıkça yüzey alanına her sef
 
 ## Animasyon
 
-Kamera borunun içinden $x = 1$'den $x = 10^6$'ya ilerler. $x$ ekseni logaritmiktir ve dikey ölçek kamerayla birlikte büyür (sol üstteki etiket). $1/x$ eğrisi bu çizimde her on katta aynı görünür: boru ne kadar ilerlenirse ilerlensin aynı şekilde incelerek devam eder, hiç bitmez. Kameranın geride bıraktığı kısım boyayla doludur. Alttaki grafik her on katın katkısıdır: alan çizgisi düz kalır, hacim çizgisi sıfıra iner.
+Kamera borunun içinden $x = 1$'den $x = 10^6$'ya ilerler. $x$ ekseni logaritmiktir ve dikey ölçek kamerayla birlikte büyür (sol üstteki etiket). $1/x$ eğrisi bu çizimde her on katta aynı görünür: Boru ne kadar ilerlenirse ilerlensin aynı şekilde incelerek devam eder, hiç bitmez. Kameranın geride bıraktığı kısım boyayla doludur. Alttaki grafik her on katın katkısıdır: Alan çizgisi düz kalır, hacim çizgisi sıfıra iner.
 
 ## Boya paradoksu
 
 Gerçek boyanın sabit bir kalınlığı ($\varepsilon > 0$) vardır. Dış yüzeyi bu kalınlıkta boyamak için gereken hacim kabaca $\varepsilon \cdot S = \infty$ olur. İçi $\pi$ birim boyayla doldurulduğunda ise iç yüzey "boyanmış" olur, çünkü $x$ noktasındaki boya katmanı en fazla $1/x$ kalınlığındadır ve sıfıra gider.
 
-Bir ince nokta: sabit kalınlıkta boya, sonsuz uzunluktaki her cismi (silindir dahil) boyamak için sonsuz boya ister. Boruya özgü olan, kalınlığı sıfır olan matematiksel yüzeyin bile alanının sonsuz olmasıdır.
+Bir ince nokta: Sabit kalınlıkta boya, sonsuz uzunluktaki her cismi (silindir dahil) boyamak için sonsuz boya ister. Boruya özgü olan, kalınlığı sıfır olan matematiksel yüzeyin bile alanının sonsuz olmasıdır.
 
 ## Sayısal kontrol
 
@@ -125,7 +125,7 @@ theorem surface_lintegral_eq_top :
         ENNReal.ofReal (2 * π * (1 / x) * Real.sqrt (1 + (1 / x ^ 2) ^ 2))) = ⊤
 ```
 
-Üçü de yalnızca Lean'in standart aksiyomlarına (`propext`, `Classical.choice`, `Quot.sound`) dayanır; `sorry` yoktur. Integrandlar hacim ve dönel yüzey alanı formüllerinden $r(x) = 1/x$ ve $(r'(x))^2 = (1/x^2)^2$ yazılarak elde edilmiştir. Mathlib'de dönel yüzey alanının geometrik bir tanımı olmadığı için bu formüller tanım olarak alınır; ispatlanan, bu integrallerin değeridir. Türevin kendisi ayrıca `deriv_radius` lemmasında ispatlanır.
+Üçü de yalnızca Lean'in standart aksiyomlarına (`propext`, `Classical.choice`, `Quot.sound`) dayanır; `sorry` yoktur. İntegrandlar hacim ve dönel yüzey alanı formüllerinden $r(x) = 1/x$ ve $(r'(x))^2 = (1/x^2)^2$ yazılarak elde edilmiştir. Mathlib'de dönel yüzey alanının geometrik bir tanımı olmadığı için bu formüller tanım olarak alınır; ispatlanan, bu integrallerin değeridir. Türevin kendisi ayrıca `deriv_radius` lemmasında ispatlanır.
 
 Sürümler: Lean 4.36.0, Mathlib v4.36.0, Julia 1.13.5.
 
@@ -146,4 +146,4 @@ P. Mancosu, E. Vailati, "Torricelli's Infinitely Long Solid and Its Philosophica
 
 ---
 
-**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges, bounded below by $2\pi \ln L$. `solve.py` draws the horn, compares $\pi/x^2$ with $2\pi/x$, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\operatorname{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \operatorname{arsinh} 1)$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
+**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges, for a horn cut at length $L > 1$ the surface area exceeds $2\pi \ln L$. Every factor of ten in length adds more than $2\pi \ln 10 \approx 14.47$ to the area, while the volume added shrinks tenfold. `solve.py` draws the horn on a logarithmic axis, plots these per-decade contributions, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\operatorname{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \operatorname{arsinh} 1)$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
