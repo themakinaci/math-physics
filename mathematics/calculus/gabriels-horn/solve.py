@@ -202,17 +202,17 @@ def right_column(fig, comma=False):
               "Kesitler 1/x yarıçaplı dairelerdir."],
              [r"$r(x) = 1/x, \quad x \geq 1$"])
     col.step(2, "Hacim",
-             ["Kesit alanları π/x² toplanır: V = π ∫ x⁻² dx.",
+             ["Kesit alanları π/x², x = 1'den x = L'ye toplanır.",
               "L → ∞ iken integral sonlu bir değere yakınsar."],
              [r"$V(L) = \pi\,(1 - 1/L) \;\to\; \pi$"])
     col.step(3, "Yüzey alanı",
-             ["S = 2π ∫ (1/x) √(1 + 1/x⁴) dx. Kök 1'den büyük olduğundan",
-              "alan, 2π ∫ dx/x integraliyle alttan sınırlanır."],
+             ["S(L) = 2π ∫ (1/x) √(1 + 1/x⁴) dx, sınırlar 1 ve L. Kök 1'den",
+              "büyük olduğundan alan 2π ∫ dx/x ile alttan sınırlanır."],
              [r"$S(L) > 2\pi\,\ln L \;\to\; \infty \qquad (L > 1)$"])
     col.step(4, "Her on katta",
              [f"Alan her on katta 2π ln 10 değerinden (≈ {fmt(2 * np.pi * LN10, 2, comma)}) fazla artar.",
               "Hacmin katkısı ise her on katta 10 kat küçülür."],
-             [r"$V = \sum\, " + fmt(0.9, 1, comma).replace(",", "{,}") + r"\pi \cdot 10^{-k} = \pi \qquad (k \geq 0)$",
+             [r"$V = " + fmt(0.9, 1, comma).replace(",", "{,}") + r"\pi\,(1 + 10^{-1} + 10^{-2} + \cdots) = \pi$",
               r"$S(10^n) > n \cdot 2\pi\,\ln 10 \;\to\; \infty \qquad (n \geq 1)$"])
     return col
 
