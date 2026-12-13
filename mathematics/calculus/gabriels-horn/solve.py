@@ -181,7 +181,7 @@ def draw_graph(ax, uc, lw=1.0, label_px=18, comma=False):
         ax.fill_between(uf, 0, dsf, color=st.MUTED, alpha=0.18, lw=0)
         ax.fill_between(uf, 0, dvf, color=st.INK, alpha=0.32, lw=0)
     fs = st.pt(label_px)
-    ax.text(lo + 0.9, 15.6, f"alan: her on katta en az {fmt(2 * np.pi * LN10, 2, comma)}", color=st.MUTED,
+    ax.text(lo + 0.9, 15.6, "alan: her on katta 2π ln 10 değerinden fazla", color=st.MUTED,
             fontsize=fs, va="bottom")
     ax.text(lo + 0.9, 1.4, "hacim: her on katta 10 kat azalır", color=st.INK,
             fontsize=fs, va="bottom")
@@ -210,10 +210,9 @@ def right_column(fig, comma=False):
               "alan, 2π ∫ dx/x integraliyle alttan sınırlanır."],
              [r"$S(L) > 2\pi\,\ln L \;\to\; \infty \qquad (L > 1)$"])
     col.step(4, "Her on katta",
-             [f"Alan her on katta en az 2π ln 10 ≈ {fmt(2 * np.pi * LN10, 2, comma)} artar.",
+             [f"Alan her on katta 2π ln 10 değerinden (≈ {fmt(2 * np.pi * LN10, 2, comma)}) fazla artar.",
               "Hacmin katkısı ise her on katta 10 kat küçülür."],
-             [r"$V = \sum_{k \geq 0} " + fmt(0.9, 1, comma).replace(",", "{,}") + r"\pi \cdot 10^{-k} = \pi, \quad S > \sum\, "
-              + fmt(2 * np.pi * LN10, 2, comma).replace(",", "{,}") + r" = \infty$"])
+             [r"$V = \sum_{k \geq 0} " + fmt(0.9, 1, comma).replace(",", "{,}") + r"\pi \cdot 10^{-k} = \pi, \quad S(10^n) > n \cdot 2\pi\,\ln 10 \;\to\; \infty$"])
     return col
 
 
