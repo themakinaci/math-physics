@@ -175,7 +175,7 @@ def draw_graph(ax, uc, lw=1.0, label_px=18, comma=False):
         ax.fill_between(uf, 0, dsf, color=st.MUTED, alpha=0.18, lw=0)
         ax.fill_between(uf, 0, dvf, color=st.INK, alpha=0.32, lw=0)
     fs = st.pt(label_px)
-    ax.text(lo + 0.9, 15.6, f"alan: her on katta +{fmt(2 * np.pi * LN10, 2, comma)}", color=st.MUTED,
+    ax.text(lo + 0.9, 15.6, f"alan: her on katta ≈ +{fmt(2 * np.pi * LN10, 2, comma)}", color=st.MUTED,
             fontsize=fs, va="bottom")
     ax.text(lo + 0.9, 1.4, "hacim: her on katta 10 kat azalır", color=st.INK,
             fontsize=fs, va="bottom")
@@ -202,7 +202,7 @@ def right_column(fig, comma=False):
               "alan, 2π ∫ dx/x integraliyle alttan sınırlanır."],
              [r"$S(L) > 2\pi\,\ln L \;\to\; \infty$"])
     col.step(4, "Her on katta",
-             [f"Alan her on katta aynı miktar artar: 2π ln 10 ≈ {fmt(2 * np.pi * LN10, 2, comma)}.",
+             [f"Alan her on katta yaklaşık aynı miktar artar: 2π ln 10 ≈ {fmt(2 * np.pi * LN10, 2, comma)}.",
               "Hacmin katkısı ise her on katta 10 kat küçülür."],
              [r"$V \approx \sum\, 10^{-k} < \infty, \quad S \approx \sum\, " + fmt(2 * np.pi * LN10, 2, comma).replace(",", "{,}") + r" = \infty$"])
     return col

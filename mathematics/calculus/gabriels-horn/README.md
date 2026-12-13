@@ -30,7 +30,7 @@ Dönel yüzey alanı formülü $S = 2\pi \int y \sqrt{1 + (y')^2}\,dx$. Burada $
 
 $$S(L) = 2\pi \int_1^{L} \frac{1}{x} \sqrt{1 + \frac{1}{x^4}}\,dx$$
 
-$\sqrt{1 + 1/x^4} > 1$ olduğundan integral, daha küçük bir integralle alttan sınırlanır (karşılaştırma testi):
+$\sqrt{1 + 1/x^4} > 1$ olduğundan integral, daha küçük bir integralle alttan sınırlanır (karşılaştırma testi). $L > 1$ için:
 
 $$S(L) > 2\pi \int_1^{L} \frac{dx}{x} = 2\pi \ln L$$
 
