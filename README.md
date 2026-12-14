@@ -12,6 +12,15 @@ Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile y
 | Geometri | [Johnson teoremi](mathematics/geometry/johnson-theorem) | Python |
 | Fraktallar | [Barnsley eğreltiotu](mathematics/fractals/barnsley-fern) | Python |
 | Fillotaksi | [Vogel modeli](mathematics/phyllotaxis/vogel-model) | Python |
+| Kombinatorik | [M, X, W dizileri](mathematics/combinatorics/oxford-mat-2009-q7) | Python, Lean |
+
+### Üniversite giriş sınavlarından
+
+Çıkmış giriş sınavı soruları, kaynağıyla birlikte kendi cümlelerimizle yeniden yazılarak çözülür.
+
+| Okul | Sınav | Problem | Konu |
+|---|---|---|---|
+| University of Oxford | MAT 2009, Soru 7 | [M, X, W dizileri](mathematics/combinatorics/oxford-mat-2009-q7) | Kombinatorik |
 
 ## Kurulum
 
@@ -42,4 +51,4 @@ mathematics/
 
 ---
 
-**English.** Worked solutions to math and physics problems in Python, with some results recomputed in Julia and formally proved in Lean 4. Each problem folder has a README (problem, model, step-by-step solution, references, mostly in Turkish with a short English summary), a single-command `solve.py`, and generated figures in `output/`. Install with `pip install -r requirements.txt`.
+**English.** Worked solutions to math and physics problems in Python, with some results recomputed in Julia and formally proved in Lean 4. Past university entrance exam questions are included, restated in our own words with their source. Each problem folder has a README (problem, model, step-by-step solution, references, mostly in Turkish with a short English summary), a single-command `solve.py`, and generated figures in `output/`. Install with `pip install -r requirements.txt`.
