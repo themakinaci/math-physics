@@ -172,7 +172,7 @@ def right_column(fig):
     col = st.Column(fig)
     col.title("Kübik eğrinin altındaki alan", "Oxford MAT 2013 · Soru 3")
     col.step(1, "Soru",
-             ["0 < k < 2 için y = $f_k(x)$ = x(x − k)(x − 2) eğrisi ile x ekseni",
+             ["0 < k < 2 için $y = f_k(x) = x(x-k)(x-2)$ eğrisi ile x ekseni",
               "arasında, 0 ≤ x ≤ 2 aralığında kalan alan A(k) olsun.",
               "İntegrali hesaplamadan A(k) hakkında ne söylenebilir?"])
     col.step(2, "Alan",
