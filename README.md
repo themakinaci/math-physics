@@ -9,6 +9,7 @@ Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile y
 | Konu | Problem | Dil |
 |---|---|---|
 | Analiz | [Cebrail'in Borusu](mathematics/calculus/gabriels-horn) | Python, Julia, Lean |
+| Analiz | [Kübik eğrinin altındaki alan](mathematics/calculus/oxford-mat-2013-q3) | Python, Lean |
 | Geometri | [Johnson teoremi](mathematics/geometry/johnson-theorem) | Python |
 | Fraktallar | [Barnsley eğreltiotu](mathematics/fractals/barnsley-fern) | Python |
 | Fillotaksi | [Vogel modeli](mathematics/phyllotaxis/vogel-model) | Python |
@@ -21,6 +22,7 @@ Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile y
 | Okul | Sınav | Problem | Konu |
 |---|---|---|---|
 | University of Oxford | MAT 2009, Soru 7 | [M, X, W dizileri](mathematics/combinatorics/oxford-mat-2009-q7) | Kombinatorik |
+| University of Oxford | MAT 2013, Soru 3 | [Kübik eğrinin altındaki alan](mathematics/calculus/oxford-mat-2013-q3) | Analiz |
 
 ## Kurulum
 
