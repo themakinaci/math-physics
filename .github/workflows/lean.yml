@@ -18,7 +18,7 @@ jobs:
           - mathematics/calculus/oxford-mat-2013-q3/lean
           - mathematics/combinatorics/oxford-mat-2009-q7/lean
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: ${{ matrix.project }}
