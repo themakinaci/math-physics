@@ -14,6 +14,7 @@ Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile y
 | Fraktallar | [Barnsley eğreltiotu](mathematics/fractals/barnsley-fern) | Python |
 | Fillotaksi | [Vogel modeli](mathematics/phyllotaxis/vogel-model) | Python |
 | Kombinatorik | [M, X, W dizileri](mathematics/combinatorics/oxford-mat-2009-q7) | Python, Lean |
+| Mantık | [Mantıkçıların alnındaki sayılar](mathematics/logic/oxford-mat-2013-q6) | Python |
 
 ### Üniversite giriş sınavlarından
 
@@ -23,6 +24,7 @@ Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile y
 |---|---|---|---|
 | University of Oxford | MAT 2009, Soru 7 | [M, X, W dizileri](mathematics/combinatorics/oxford-mat-2009-q7) | Kombinatorik |
 | University of Oxford | MAT 2013, Soru 3 | [Kübik eğrinin altındaki alan](mathematics/calculus/oxford-mat-2013-q3) | Analiz |
+| University of Oxford | MAT 2013, Soru 6 | [Mantıkçıların alnındaki sayılar](mathematics/logic/oxford-mat-2013-q6) | Mantık |
 
 ## Kurulum
 
