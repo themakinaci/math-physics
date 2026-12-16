@@ -1,6 +1,12 @@
-# phys-math-porn
+# math-physics
 
 Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile yapılır; bazı problemlerde sonuçlar Julia ile ikinci kez hesaplanır ve Lean 4 ile biçimsel olarak ispatlanır. Her problem kendi klasöründedir: problem, model, adım adım çözüm ve kaynak `README.md` içinde, kod `solve.py` içinde, görseller `output/` içinde.
+
+<p>
+  <img src="mathematics/calculus/gabriels-horn/output/gabriels-horn.png" width="32%" alt="Cebrail'in Borusu">
+  <img src="mathematics/calculus/oxford-mat-2013-q3/output/oxford-mat-2013-q3.png" width="32%" alt="Kübik eğrinin altındaki alan">
+  <img src="mathematics/fractals/barnsley-fern/output/barnsley-fern.png" width="32%" alt="Barnsley eğreltiotu">
+</p>
 
 ## İçindekiler
 
@@ -38,6 +44,8 @@ Her `solve.py` tek komutla çalışır. Rastgelelik kullanan çözümlerde tohum
 
 Julia ve Lean kurulumu ilgili problemin README'sindeki "Çalıştırma" bölümündedir.
 
+Her commit'te GitHub Actions bütün `solve.py` dosyalarını çalıştırır; Lean klasörlerinden biri değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
+
 Görseller ortak bir düzenle çizilir (`common/style.py`): solda çizim, sağda adım adım işlem. Inter yazı tipi kuruluysa kullanılır, değilse varsayılan yazı tipine geçilir.
 
 ## Klasör yapısı
@@ -55,4 +63,4 @@ mathematics/
 
 ---
 
-**English.** Worked solutions to math and physics problems in Python, with some results recomputed in Julia and formally proved in Lean 4. Past university entrance exam questions are included, restated in our own words with their source. Each problem folder has a README (problem, model, step-by-step solution, references, mostly in Turkish with a short English summary), a single-command `solve.py`, and generated figures in `output/`. Install with `pip install -r requirements.txt`.
+**English.** Worked solutions to math and physics problems in Python, with some results recomputed in Julia and formally proved in Lean 4. Past university entrance exam questions are included, restated in our own words with their source. Each problem folder has a README (problem, model, step-by-step solution, references, mostly in Turkish with a short English summary), a single-command `solve.py`, and generated figures in `output/`. Install with `pip install -r requirements.txt`. GitHub Actions runs every `solve.py` on each commit and builds the Lean proofs whenever a Lean folder changes.
