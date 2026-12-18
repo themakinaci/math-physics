@@ -73,6 +73,11 @@ physics/
     sim/           (varsa) benzetim kodu ve ham çıktılar
 ```
 
+## Lisans
+
+Kod [MIT](LICENSE), metinler, görseller, animasyonlar ve veriler [CC BY 4.0](LICENSE-CONTENT.md) lisanslıdır. Serbestçe kullanılabilir; tek koşul atıftır: *themakinaci, math-physics, github.com/themakinaci/math-physics*. Kapsam dışı kalanlar [LICENSE-CONTENT.md](LICENSE-CONTENT.md) içindedir.
+
+
 ---
 
-**English.** Worked solutions to math and physics problems in Python, with some results recomputed in Julia and formally proved in Lean 4. Past university entrance exam questions are included, restated in our own words with their source. Each problem folder has a README (problem, model, step-by-step solution, references, mostly in Turkish with a short English summary), a single-command `solve.py`, and generated figures in `output/`. Install with `pip install -r requirements.txt`. GitHub Actions runs every `solve.py` on each commit and builds the Lean proofs whenever a Lean folder changes.
+**English.** Worked solutions to math and physics problems in Python, with some results recomputed in Julia and formally proved in Lean 4. Past university entrance exam questions are included, restated in our own words with their source. Each problem folder has a README (problem, model, step-by-step solution, references, mostly in Turkish with a short English summary), a single-command `solve.py`, and generated figures in `output/`. Install with `pip install -r requirements.txt`. GitHub Actions runs every `solve.py` on each commit and builds the Lean proofs whenever a Lean folder changes. License: code MIT, all other content CC BY 4.0 (attribution: themakinaci, math-physics).
