@@ -38,6 +38,8 @@ Bozmadan sonraki ilk sert çarpma medyan 0.078 s'de gelir: 10⁻⁵ ve üstünde
 
 10⁻⁶, kütle merkezinde yaklaşık 8 nm'lik konum ya da yönelimde 1 μrad'lık açı farkı mertebesidir.
 
+![Animasyon](output/dice-predictability.gif)
+
 ### 2. Karışma
 
 ![Karışma eğrisi](output/mixing.png)
