@@ -20,7 +20,7 @@ jobs:
       - name: Her solve.py
         run: |
           set -e
-          for f in $(find mathematics -name solve.py | sort); do
+          for f in $(find mathematics physics -name solve.py | sort); do
             echo "== $f"
             (cd "$(dirname "$f")" && python solve.py --no-gif)
           done

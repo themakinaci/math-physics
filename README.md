@@ -22,6 +22,12 @@ Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile y
 | Kombinatorik | [M, X, W dizileri](mathematics/combinatorics/oxford-mat-2009-q7) | Python, Lean |
 | Mantık | [Mantıkçıların alnındaki sayılar](mathematics/logic/oxford-mat-2013-q6) | Python |
 
+### Fizik
+
+| Konu | Problem | Dil |
+|---|---|---|
+| Dinamik | [Bardakta zar: sonuç ne kadar önceden hesaplanabilir?](physics/dynamics/dice-predictability) | Python, C (MuJoCo) |
+
 ### Üniversite giriş sınavlarından
 
 Çıkmış giriş sınavı soruları, kaynağıyla birlikte kendi cümlelerimizle yeniden yazılarak çözülür.
@@ -59,6 +65,12 @@ mathematics/
     output/
     julia/         (varsa) ikinci hesap
     lean/          (varsa) biçimsel ispat
+physics/
+  <konu>/<problem>/
+    README.md
+    solve.py
+    output/
+    sim/           (varsa) benzetim kodu ve ham çıktılar
 ```
 
 ---
