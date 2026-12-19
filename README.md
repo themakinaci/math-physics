@@ -1,11 +1,14 @@
 # math-physics
 
+Worked mathematics and physics problems: each one is solved and visualised in Python, some are recomputed in Julia and proved in Lean 4, and the dice study runs a C/MuJoCo rigid-body simulation. Every folder holds the problem, the model, a step-by-step solution, the code and its outputs; CI reruns every solution and builds the Lean proofs. Documentation is in Turkish.
+
 Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile yapılır; bazı problemlerde sonuçlar Julia ile ikinci kez hesaplanır ve Lean 4 ile biçimsel olarak ispatlanır. Her problem kendi klasöründedir: problem, model, adım adım çözüm ve kaynak `README.md` içinde, kod `solve.py` içinde, görseller `output/` içinde.
 
 <p>
-  <img src="mathematics/calculus/gabriels-horn/output/gabriels-horn.png" width="32%" alt="Cebrail'in Borusu">
-  <img src="mathematics/calculus/oxford-mat-2013-q3/output/oxford-mat-2013-q3.png" width="32%" alt="Kübik eğrinin altındaki alan">
-  <img src="mathematics/fractals/barnsley-fern/output/barnsley-fern.png" width="32%" alt="Barnsley eğreltiotu">
+  <img src="mathematics/calculus/gabriels-horn/output/gabriels-horn.png" width="24%" alt="Cebrail'in Borusu">
+  <img src="mathematics/calculus/oxford-mat-2013-q3/output/oxford-mat-2013-q3.png" width="24%" alt="Kübik eğrinin altındaki alan">
+  <img src="mathematics/fractals/barnsley-fern/output/barnsley-fern.png" width="24%" alt="Barnsley eğreltiotu">
+  <img src="physics/dynamics/dice-predictability/output/dice-predictability.png" width="24%" alt="Bardakta zar">
 </p>
 
 ## İçindekiler
