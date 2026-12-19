@@ -184,9 +184,9 @@ def report():
     for r in kt:
         print(f"  t {r['t']:.2f} s d0 {r['d0']:.0e}: {r['p']:.3f} [{r['lo']:.3f}, {r['hi']:.3f}]  hepsi ayni BK {r['tam']}/{r['bk']}")
     ay = ayrisma()
-    print("ayrisma: d > 0.1 medyan suresi (s), d0 = 1e-2 1e-3 1e-4 1e-5 1e-6 1e-7 1e-9")
+    print("ayrisma: d > 0.1 medyan suresi (ms), d0 = 1e-2 1e-3 1e-4 1e-5 1e-6 1e-7 1e-9")
     for k_, v in ay.items():
-        print(f"  {k_:12s}", " ".join(f"{x:.3f}" for x in v))
+        print(f"  {k_:12s}", " ".join(f"{1e3 * x:6.2f}" for x in v))
     # SONUC.md ile tutarlilik
     assert abs(g[(20, 1.0)][1] / g[(20, 1.0)][0] - 0.170) < 0.001
     assert abs(g[(10, 2.5)][1] / g[(10, 2.5)][0] - 0.693) < 0.001

@@ -56,13 +56,13 @@ Eşleştirilmiş McNemar (yüz değiştirme; BK numarasıyla eşleştirilmiş, g
 ## 4. Ayrışma (e = 0.5, μ = 0.3; T_s = 2.5 s; 30 BK; uçuşta bozma, t ≈ 0.5 s; 64 duvar bloklu model)
 Bozma düzlem içi: yatayda rastgele yönde δ₀·L/√2 öteleme ve düşey eksen etrafında δ₀/√2 dönme (L = a/2 = 8 mm), zarın t ≈ 0.5 s'den sonraki ilk temassız anında; dönmeden sonra açısal hız dünya çerçevesinde korunur. Uzaklık d = √((Δx/L)² + Δφ² + (Δv/V)² + (Δω/Ω)²), V = 0.5 m/s, Ω = V/L; Δφ göreli dönme açısı (2·atan2 ile), Δω dünya çerçevesinde. d(0) = δ₀ (δ₀ = 1e-6 için 5.7 nm öteleme ve 0.71 μrad dönme). Ölçülen eşik d > 0.1.
 
-d > 0.1 süresi, bozmadan itibaren, medyan (s; ham değerler sim/sonuc/ayrisma_*.txt, 4 basamak):
+d > 0.1 süresi, bozmadan itibaren, medyan (ms; ham değerler sim/sonuc/ayrisma_*.txt; 30 BK'nin medyanı iki ortanca değerin ortalaması olduğundan 0.05 ms çözünürlükte ve iki basamakla tam yazılır, yuvarlama farkı çıkmaz):
 | ayar | B | 1e-2 | 1e-3 | 1e-4 | 1e-5 | 1e-6 | 1e-7 | 1e-9 |
 |---|---|---|---|---|---|---|---|---|
-| temel (dt 0.015625 ms, tol 1e-10) | 20 mm | 0.083 | 0.087 | 0.081 | 0.084 | 0.152 | 0.210 | 0.245 |
-| tol 1e-13, 500 iterasyon | 20 mm | 0.083 | 0.080 | 0.083 | 0.083 | 0.100 | 0.204 | 0.233 |
-| dt 0.0078125 ms | 20 mm | 0.084 | 0.090 | 0.089 | 0.083 | 0.101 | 0.209 | 0.252 |
-| temel | 10 mm | 0.089 | 0.091 | 0.092 | 0.098 | 0.095 | 0.104 | 0.150 |
+| temel (dt 0.015625 ms, tol 1e-10) | 20 mm | 83.00 | 87.00 | 80.50 | 83.50 | 152.00 | 210.00 | 245.50 |
+| tol 1e-13, 500 iterasyon | 20 mm | 83.00 | 80.45 | 83.00 | 83.00 | 100.50 | 204.45 | 233.45 |
+| dt 0.0078125 ms | 20 mm | 84.50 | 90.50 | 89.45 | 83.00 | 101.00 | 208.50 | 252.45 |
+| temel | 10 mm | 88.95 | 91.45 | 92.40 | 97.95 | 94.90 | 104.50 | 150.50 |
 - Her ayar satırında 30 BK × 7 δ₀ = 210 koşunun hepsinde bozma tetiklendi, eşik aşıldı ve kaçan yok (toplam 840 / 840).
 - B = 20 mm'de bozmadan sonraki ilk sert çarpma medyan 0.078 s (yalnız B = 20 mm'de ölçüldü). δ₀ = 1e-2…1e-5 için süre üç ayarda da 0.08–0.09 s; δ₀ = 1e-6 ayara göre 0.10–0.15 s (bir dirsek noktası; temel ayar daha sıkı çözücüden ve yarım adımdan yavaş, yani 1e-6 bu noktada çözücüden tam bağımsız değil). Bölüm 4b'deki t = 0.5 s, δ₀ = 1e-6 kopya testi temel ayarla yapıldı.
 - B = 10 mm yalnız temel ayarla koşuldu.
