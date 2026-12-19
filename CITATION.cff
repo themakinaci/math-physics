@@ -5,6 +5,7 @@ type: software
 authors:
   - name: themakinaci
     website: "https://github.com/themakinaci"
+doi: 10.5281/zenodo.25404969
 repository-code: "https://github.com/themakinaci/math-physics"
 license: MIT
 keywords:
