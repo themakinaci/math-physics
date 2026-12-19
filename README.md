@@ -1,5 +1,7 @@
 # math-physics
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25404969.svg)](https://doi.org/10.5281/zenodo.25404969)
+
 Worked mathematics and physics problems: each one is solved and visualised in Python, some are recomputed in Julia and proved in Lean 4, and the dice study runs a C/MuJoCo rigid-body simulation. Every folder holds the problem, the model, a step-by-step solution, the code and its outputs; CI reruns every solution and builds the Lean proofs. Documentation is in Turkish.
 
 Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile yapılır; bazı problemlerde sonuçlar Julia ile ikinci kez hesaplanır ve Lean 4 ile biçimsel olarak ispatlanır. Her problem kendi klasöründedir: problem, model, adım adım çözüm ve kaynak `README.md` içinde, kod `solve.py` içinde, görseller `output/` içinde.
