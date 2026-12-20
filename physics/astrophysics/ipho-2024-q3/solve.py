@@ -16,7 +16,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from matplotlib.patches import Rectangle
 from matplotlib import patheffects as pe
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "common").is_dir())
@@ -189,8 +188,9 @@ def draw_map(ax, G3, L, lw=1.0, px=16):
     ax.contour(Xg, Yg, ic, levels=[phiL1], colors=st.INK, linewidths=1.8 * lw, linestyles="solid")
     for x, name in ((X1, "M₁"), (X2, "M₂")):
         ax.plot([x], [0], "o", color=st.INK, ms=(9 if name == "M₁" else 6) * lw)
-        ax.text(x, -0.09, name, color=st.INK, fontsize=fs, ha="center", va="top", zorder=6,
-                path_effects=[pe.withStroke(linewidth=4 * lw, foreground=st.BG)])
+        # M1 etiketi yorungelerin ustunde kalsin diye kontur alir; M2 zarf dolgusunun icinde, kontursuz
+        halo = [pe.withStroke(linewidth=4 * lw, foreground=st.BG)] if name == "M₁" else None
+        ax.text(x, -0.09, name, color=st.INK, fontsize=fs, ha="center", va="top", zorder=6, path_effects=halo)
     ax.plot([0], [0], "+", color=st.MUTED, ms=8 * lw, mew=1.2 * lw)
     ax.text(0, -0.07, "KM", color=st.MUTED, fontsize=fs * 0.75, ha="center", va="top", zorder=6,
             path_effects=[pe.withStroke(linewidth=4 * lw, foreground=st.BG)])
@@ -199,11 +199,12 @@ def draw_map(ax, G3, L, lw=1.0, px=16):
         dy = 0.07 if y >= 0 else -0.07
         ax.text(x, y + dy, k, color=st.MUTED, fontsize=fs * 0.9, ha="center",
                 va="bottom" if y >= 0 else "top")
-    # aciklama: tek dolgulu dikdortgen (arkasindaki eş potansiyel parcalari tamamen ortulur)
-    ax.add_patch(Rectangle((XR[0], YR[1] - 0.27), 1.32, 0.27, facecolor=st.BG, edgecolor="none", zorder=4))
-    for k_, s_ in enumerate(("eş potansiyel eğrileri, M₂ = M₁/3", "kalın: L₁'den geçen eğri (Roche lobları)")):
-        ax.text(XR[0] + 0.03, YR[1] - 0.04 - 0.11 * k_, s_, color=st.MUTED, fontsize=fs * 0.85, va="top",
-                zorder=5)
+
+
+def map_legend(fig):
+    """Harita aciklamasi haritanin ustunde, cizimle cakismadan."""
+    st.text(fig, 80, 74, "eş potansiyel eğrileri, M₂ = M₁/3 · kalın: L₁'den geçen eğri (Roche lobları)",
+            st.SIZE_SMALL, st.MUTED)
 
 
 def cut_axes(fig):
@@ -249,6 +250,7 @@ def column_a(fig, p):
 def figure_a(L, p, G3):
     fig = st.canvas()
     draw_map(map_axes(fig), G3, L)
+    map_legend(fig)
     draw_cut(cut_axes(fig), L)
     column_a(fig, p)
     st.save_png(fig, OUT / "ipho-2024-q3.png")
@@ -357,6 +359,7 @@ def gif(L, p, G3):
     hist, dt = particles(L, t_end=T_FLOW)
     frames = int((T_FILL + T_FLOW + T_HOLD) * FPS)
     oku = st.text(fig, 80, 596, "", st.SIZE_SMALL, st.INK)
+    map_legend(fig)
 
     def update(i):
         t = i / FPS
