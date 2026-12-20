@@ -262,11 +262,11 @@ def sag_ana(fig):
                           "durumu boyutsuz 10⁻⁶ kadar bozulur:"],
              [r"$d = \sqrt{(\Delta x/L)^2+\Delta\varphi^2+(\Delta v/V)^2+(\Delta\omega/\Omega)^2}$"])
     col.step(4, "Ayrışma", ["d, bozmadan sonraki ilk çarpmalarda büyür:",
-                            "d > 0.1 süresi medyan 0.10–0.15 s (30 başlangıç)."])
-    col.step(5, "Sonuç", ["Sallamanın başındaki durum 10⁻⁶ hassasiyetle bilinse",
-                          "bile son yüz 1/6 düzeyinde tahmin edilir (kopya testi:",
-                          "referansla aynı yüz 0.137, bağımsız çekim 0.167)."])
-    col.note("Bardak çerçevesinde yan kesit; kesikli çizgi: kütle merkezinin bozmadan sonraki yolu.")
+                            "d > 0.1 süresi medyan 0.10–0.15 s (30 başlangıç, 3 çözücü ayarı)."])
+    col.step(5, "Sonuç", ["t = 0.5 s'deki durum 10⁻⁶ hassasiyetle bilinse bile",
+                          "kopyaların referansla aynı yüzü verme oranı 0.137",
+                          "[0.097, 0.180]; iki bağımsız çekimde 0.167."])
+    col.note("Bardak çerçevesinde yan görünüş; kesikli: kütle merkezinin bozmadan sonraki yolu.")
 
 
 def ana_sekil(a, b, d):
