@@ -6,7 +6,7 @@ Kaynak: 54. Uluslararası Fizik Olimpiyatı (IPhO 2024, İran, İsfahan), teorik
 
 ## Problem
 
-Bir nötron yıldızı (M₁) ile çok küçük kütleli bir yıldız (M₂) ortak kütle merkezleri çevresinde dairesel yörüngede dönen iki noktasal kütle olarak modellenir; aralarındaki uzaklık a. M₂'den kopan gaz nötron yıldızının çevresinde ısınan bir disk oluşturur ve sonunda onun üzerine düşer. Bu yüzden böyle nötron yıldızlarına "kara dul" denir.
+Bir nötron yıldızı (M₁) ile eşlik eden bir yıldız (M₂) ortak kütle merkezleri çevresinde dairesel yörüngede dönen iki noktasal kütle olarak modellenir; aralarındaki uzaklık a. M₂'den kopan gaz nötron yıldızının çevresinde ısınan bir disk oluşturur ve sonunda onun üzerine düşer. Bu yüzden böyle nötron yıldızlarına "kara dul" denir.
 
 **A. Çift yıldız.** Kütle merkezi orijinde, iki yıldızın durgun göründüğü dönen bir çerçevede, M₁ negatif x ekseni üzerinde.
 1. Birim kütlenin etkin potansiyeli φ(x, y)'yi (iki çekim potansiyeli + merkezkaç potansiyeli) M₁, M₂, G, a cinsinden yazın.
