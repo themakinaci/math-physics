@@ -32,6 +32,7 @@ Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile y
 | Konu | Problem | Dil |
 |---|---|---|
 | Dinamik | [Bardakta zar: sonuç ne kadar önceden hesaplanabilir?](physics/dynamics/dice-predictability) | Python, C (MuJoCo) |
+| Astrofizik | [Kara dul pulsarı (IPhO 2024, Teori 3)](physics/astrophysics/ipho-2024-q3) | Python, Lean |
 
 ### Üniversite giriş sınavlarından
 
