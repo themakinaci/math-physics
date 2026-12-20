@@ -350,7 +350,7 @@ def belirlenme_sekil(kt):
     col.step(3, "Yorum", ["Sonuç sallamanın son ~0.4 s'sinde belirleniyor.",
                           "t = 0.9 s'de 10⁻³ hassasiyetle bilinen durum",
                           "bağımsız çekimden ayırt edilemiyor."])
-    col.note("Hata çubukları: başlangıç koşulu düzeyinde önyükleme %95 (t ≥ 1.3 s'de tanımsız).")
+    col.note("Hata çubukları: başlangıç koşulu düzeyinde önyükleme %95 (t ≥ 1.3 s'de sınırda çöker).")
     return fig
 
 
