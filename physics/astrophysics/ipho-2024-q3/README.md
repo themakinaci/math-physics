@@ -2,11 +2,11 @@
 
 ![Kara dul pulsarı](output/ipho-2024-q3.png)
 
-Kaynak: 54. Uluslararası Fizik Olimpiyatı (IPhO 2024, İran, İsfahan), teorik sınav, 3. soru "Black Widow Pulsar" (30 puan). Soru aşağıda kendi cümlelerimizle yeniden yazılmıştır. Resmi soru metni, cevap kâğıdı, çözüm ve puanlama şeması [IPhO 2024 sınav sayfasında](https://www.ipho2024.ir/page/10028) yer alır. Bu çözüm bağımsız kuruldu, sembolik ve sayısal olarak denetlendi, sonra resmi çözümle karşılaştırıldı.
+Kaynak: 54. Uluslararası Fizik Olimpiyatı (IPhO 2024, İran, İsfahan), teorik sınav, 3. soru "Black Widow Pulsar" (30 puan). Soru aşağıda kendi cümlelerimizle yeniden yazılmıştır. Resmi soru metni, cevap kağıdı, çözüm ve puanlama şeması [IPhO 2024 sınav sayfasında](https://www.ipho2024.ir/page/10028) yer alır. Bu çözüm bağımsız kuruldu, sembolik ve sayısal olarak denetlendi, sonra resmi çözümle karşılaştırıldı.
 
 ## Problem
 
-Bir nötron yıldızı (M₁) ile yoldaşı (M₂) kütle merkezleri çevresinde dairesel yörüngede dönen iki noktasal kütle olarak modellenir; aralarındaki uzaklık a. Yoldaştan kopan gaz nötron yıldızının çevresinde ısınan bir disk oluşturur ve sonunda onun üzerine düşer. Bu yüzden böyle nötron yıldızlarına "kara dul" denir.
+Bir nötron yıldızı (M₁) ile çok küçük kütleli bir yıldız (M₂) ortak kütle merkezleri çevresinde dairesel yörüngede dönen iki noktasal kütle olarak modellenir; aralarındaki uzaklık a. M₂'den kopan gaz nötron yıldızının çevresinde ısınan bir disk oluşturur ve sonunda onun üzerine düşer. Bu yüzden böyle nötron yıldızlarına "kara dul" denir.
 
 **A. Çift yıldız.** Kütle merkezi orijinde, iki yıldızın durgun göründüğü dönen bir çerçevede, M₁ negatif x ekseni üzerinde.
 1. Birim kütlenin etkin potansiyeli φ(x, y)'yi (iki çekim potansiyeli + merkezkaç potansiyeli) M₁, M₂, G, a cinsinden yazın.
@@ -174,15 +174,15 @@ theorem F_deriv (γ : ℝ) : HasDerivAt (F γ) (4 - 3 * γ) 1
 theorem stable_iff (γ : ℝ) : 4 - 3 * γ < 0 ↔ 4 / 3 < γ
 ```
 
-L₁ için önce dφ/dx'in aralıkta kesin azalan olduğu, sonra 0.3607 ile 0.3608'deki işaret değişimi ispatlanır; ara değer teoremi ve azalanlık birlikte kökün tek olduğunu ve bu iki sayı arasında kaldığını verir. B-5'te yüzey x = √(π/2) ≈ 1.2533'tür ve merkezden yüzeye kadar yoğunluk pozitiftir. B-9'da F, ivmenin |g| = (4π/3)Gρc r'ye bölünmüş hâlidir (g < 0, dışa doğru pozitif; kütleçekimi s⁻², basınç terimi s^(2−3γ) ile ölçeklenir); F(1) = 0 denge, F′(1) = 4 − 3γ ise ε̈ = (4πGρc/3)(4 − 3γ)ε sonucunu verir.
+L₁ için önce dφ/dx'in aralıkta kesin azalan olduğu, sonra 0.3607 ile 0.3608'deki işaret değişimi ispatlanır; ara değer teoremi ve azalanlık birlikte kökün tek olduğunu ve bu iki sayı arasında kaldığını verir. B-5'te yüzey x = √(π/2) ≈ 1.2533'tür ve merkezden yüzeye kadar yoğunluk pozitiftir. B-9'da F, ivmenin |g| = (4π/3)Gρc r'ye bölünmüş halidir (g < 0, dışa doğru pozitif; kütleçekimi s⁻², basınç terimi s^(2−3γ) ile ölçeklenir); F(1) = 0 denge, F′(1) = 4 − 3γ ise ε̈ = (4πGρc/3)(4 − 3γ)ε sonucunu verir.
 
 **Kapsam.** Lean dosyası her kısmın fiziksel modelini değil, modelden çıkan matematiksel adımı ispatlar; modelin kurulduğu adımlar yukarıdaki çözümde yazılıdır ve Lean dışındadır:
 
 - A-3: `dphi`, φ(x, 0)'ın türevinin birimsiz (G = a = M₁ = 1, M₂ = 1/3) biçimidir; türevin alınması ve birimsizleştirme Lean'de yapılmaz.
 - A-4: Toplam kütle sabit olduğundan J = M₁M₂√(Ga/M) ifadesinde J'nin sabitliği a M₁² M₂²'nin sabitliğine denktir; bu denklik hipotez olarak verilir. Ṗ, Kepler yasasından (Ṗ/P = (3/2) ȧ/a) çözümde türetilir, Lean'de yoktur.
-- A-7: `bound_iff` izotrop patlamada hızın değişmediği (v′² = G(M₁+M₂)/a) ve μ′ > 0 durumunda E′ < 0 koşulunun sadeleşmiş hâlidir; v′max bağıntısı çözümde yazılıdır.
+- A-7: `bound_iff` izotrop patlamada hızın değişmediği (v′² = G(M₁+M₂)/a) ve μ′ > 0 durumunda E′ < 0 koşulunun sadeleşmiş halidir; v′max bağıntısı çözümde yazılıdır.
 - B-5: `u2`'nin denklemi, merkez koşulunu (u → 1) ve yüzeyde ilk sıfırı sağladığı ispatlanır; çözümün tekliği ispatlanmaz.
-- B-9: F(γ, s), B-8'deki ivmenin |g| = (4π/3)Gρc r'ye bölünmüş hâlidir (homolog ölçekleme ve denge koşulu kullanılarak); bu geçiş çözümde yapılır, Lean dengedeki eğimi ve işaretini ispatlar.
+- B-9: F(γ, s), B-8'deki ivmenin |g| = (4π/3)Gρc r'ye bölünmüş halidir (homolog ölçekleme ve denge koşulu kullanılarak); bu geçiş çözümde yapılır, Lean dengedeki eğimi ve işaretini ispatlar.
 
 Bütün teoremler yalnızca Lean'in standart aksiyomlarına (`propext`, `Classical.choice`, `Quot.sound`) dayanır; `sorry` yoktur. Sürümler: Lean 4.36.0, Mathlib v4.36.0.
 
