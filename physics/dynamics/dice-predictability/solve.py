@@ -257,15 +257,15 @@ def sag_ana(fig):
     col.step(1, "Soru", ["Kapalı bardakta sallanan zarın son yüzü, sallama",
                          "sırasındaki durumdan hesaplanabilir mi?"])
     col.step(2, "Model", ["MuJoCo, rijit zar ve kubbeli bardak; e = 0.5, μ = 0.3;",
-                          "bardak 4 Hz'de 20 mm genlikle sallanır ($T_s$ = 1 s)."])
+                          "bardak 4 Hz'de 20 mm genlikle sallanır (örnek: $T_s$ = 1 s)."])
     col.step(3, "Deney", ["A ve B aynı başlangıçtan çıkar; t = 0.50 s'de B'nin",
                           "durumu boyutsuz 10⁻⁶ kadar bozulur:"],
              [r"$d = \sqrt{(\Delta x/L)^2+\Delta\varphi^2+(\Delta v/V)^2+(\Delta\omega/\Omega)^2}$"])
-    col.step(4, "Ayrışma", ["d, bozmadan sonraki ilk çarpmalarda büyür:",
+    col.step(4, "Ayrışma", ["Düzlem içi 10⁻⁶ bozmada d ilk çarpmalarda büyür:",
                             "d > 0.1 süresi medyan 0.10–0.15 s (30 başlangıç, 3 çözücü ayarı)."])
-    col.step(5, "Sonuç", ["t = 0.5 s'deki durum 10⁻⁶ hassasiyetle bilinse bile",
-                          "kopyaların referansla aynı yüzü verme oranı 0.137",
-                          "[0.097, 0.180]; iki bağımsız çekimde 0.167."])
+    col.step(5, "Sonuç", ["t = 0.5 s'de 12 boyutlu durumu 10⁻⁶ bozulan kopyaların",
+                          "referansla aynı yüzü verme oranı 0.137 [0.097, 0.180];",
+                          "iki bağımsız çekimde 0.167."])
     col.note("Bardak çerçevesinde yan görünüş; kesikli: kütle merkezinin bozmadan sonraki yolu.")
 
 
@@ -326,10 +326,15 @@ def belirlenme_sekil(kt):
     r3 = [r for r in kt if r["d0"] == 1e-3]
     t = [r["t"] for r in r3]
     p = [r["p"] for r in r3]
-    ax.errorbar(t, p, yerr=[[r["p"] - r["lo"] for r in r3], [r["hi"] - r["p"] for r in r3]], color=st.INK,
-                marker="o", ms=6, lw=1.4, capsize=3)
+    # t >= 1.3 s'de onyukleme sinirda coker: hata cubugu cizilmez
+    ust = [r["t"] < 1.3 for r in r3]
+    ax.plot(t, p, color=st.INK, lw=1.4)
+    ax.errorbar([x for x, u in zip(t, ust) if u], [y for y, u in zip(p, ust) if u],
+                yerr=[[r["p"] - r["lo"] for r in r3 if r["t"] < 1.3], [r["hi"] - r["p"] for r in r3 if r["t"] < 1.3]],
+                color=st.INK, marker="o", ms=6, lw=0, elinewidth=1.4, capsize=3)
+    ax.plot([x for x, u in zip(t, ust) if not u], [y for y, u in zip(p, ust) if not u], "o", color=st.INK, ms=6)
     ax.axhline(0.167, color=st.FAINT, lw=1.2, ls=(0, (4, 3)))
-    ax.text(1.44, 0.15, "bağımsız çekim 0.167", color=st.MUTED, fontsize=st.pt(15), ha="right", va="top")
+    ax.text(0.94, 0.15, "bağımsız çekim 0.167", color=st.MUTED, fontsize=st.pt(15), ha="left", va="top")
     ax.axvline(1.3, color=st.MUTED, lw=1.0, ls=(0, (1.5, 2)))
     ax.text(1.29, 0.5, "sallama biter", color=st.MUTED, fontsize=st.pt(15), rotation=90, ha="right", va="center")
     ax.set_xlim(0.85, 1.45)
@@ -337,15 +342,15 @@ def belirlenme_sekil(kt):
     grafik_ekseni(ax, "bozma anı $t$ (s)", "kopyanın referansla aynı yüz oranı", [0.9, 1.0, 1.1, 1.2, 1.3, 1.4], [0, 0.25, 0.5, 0.75, 1.0])
     col = st.Column(fig)
     col.title("Sonuç ne zaman belirleniyor?", "Bozma anına göre aynı sonuç oranı")
-    col.step(1, "Deney", ["Şiddetli sallama, $T_s$ = 1 s (0.3–1.3 s). 30 başlangıç",
-                          "koşulu × 10 kopya; kopyalar verilen anda 12 boyutlu",
-                          "durumda 10⁻³ bozulur (zar havadayken)."])
+    col.step(1, "Deney", ["Şiddetli sallama, $T_s$ = 1 s (0.3–1.3 s), e = 0.5, μ = 0.3.",
+                          "30 başlangıç koşulu × 10 kopya; verilen andan sonraki",
+                          "ilk temassız adımda 12 boyutlu durum 10⁻³ bozulur."])
     col.step(2, "Bulgu", ["Bitişten 0.4 s önce: 0.170, şanstan ayırt edilemiyor.",
                           "0.2 s önce 0.47, 0.1 s önce 0.66, bitişte 0.98."])
     col.step(3, "Yorum", ["Sonuç sallamanın son ~0.4 s'sinde belirleniyor.",
-                          "Daha önceki durumun 10⁻³ hassasiyetle bilinmesi",
-                          "son yüz hakkında şanstan fazla bilgi vermiyor."])
-    col.note("Hata çubukları: başlangıç koşulu düzeyinde önyükleme %95 (t = 1.4 s'de tanımsız).")
+                          "t = 0.9 s'de 10⁻³ hassasiyetle bilinen durum",
+                          "bağımsız çekimden ayırt edilemiyor."])
+    col.note("Hata çubukları: başlangıç koşulu düzeyinde önyükleme %95 (t ≥ 1.3 s'de tanımsız).")
     return fig
 
 
