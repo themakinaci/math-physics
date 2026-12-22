@@ -11,6 +11,7 @@ license: MIT
 keywords:
   - mathematics
   - physics
+  - reactor physics
   - lean4
   - mujoco
   - visualization

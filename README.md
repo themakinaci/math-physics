@@ -8,9 +8,9 @@ Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile y
 
 <p>
   <img src="physics/nuclear/ipho-2015-q3/output/ipho-2015-q3.png" width="24%" alt="Nükleer reaktör tasarımı">
+  <img src="physics/nuclear/point-kinetics/output/point-kinetics.png" width="24%" alt="Nokta reaktör kinetiği">
   <img src="physics/dynamics/dice-predictability/output/dice-predictability.png" width="24%" alt="Bardakta zar">
   <img src="physics/astrophysics/ipho-2024-q3/output/ipho-2024-q3.png" width="24%" alt="Kara dul pulsarı">
-  <img src="mathematics/calculus/gabriels-horn/output/gabriels-horn.png" width="24%" alt="Cebrail'in Borusu">
 </p>
 
 ## İçindekiler
