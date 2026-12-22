@@ -24,7 +24,7 @@ Kaynak: University of Oxford, Mathematics Admissions Test (MAT), 6 Kasım 2013, 
 
 0 < x < k aralığında x > 0, x − k < 0 ve x − 2 < 0 olduğundan f_k(x) > 0. k < x < 2 aralığında x − k > 0 olur ve f_k(x) < 0. Eksenin altındaki parçanın integrali negatif çıktığı için çıkarılır:
 
-$$A(k) = \int_0^k f_k(x)\,dx - \int_k^2 f_k(x)\,dx$$
+$$A(k) = \int_0^k f_k(x)\thinspace dx - \int_k^2 f_k(x)\thinspace dx$$
 
 ### (ii)
 

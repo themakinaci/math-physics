@@ -10,7 +10,7 @@ Dört basit afin dönüşüm ve rastgele seçimle bir eğreltiotu yaprağı çiz
 
 Her dönüşüm noktayı döndürür, ölçekler ve kaydırır:
 
-$$x' = a\,x + b\,y + e, \qquad y' = c\,x + d\,y + f$$
+$$x' = a\thinspace x + b\thinspace y + e, \qquad y' = c\thinspace x + d\thinspace y + f$$
 
 | | $a$ | $b$ | $c$ | $d$ | $e$ | $f$ | $p$ | yaprakta karşılığı |
 |---|---:|---:|---:|---:|---:|---:|---:|---|

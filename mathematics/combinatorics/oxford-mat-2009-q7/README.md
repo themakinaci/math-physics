@@ -18,7 +18,7 @@ g(n)'yi m(n) ve x(n) cinsinden yazın, g(3)'ü hesaplayın ve g(4) = 41 olduğun
 
 (iii) Bir dizi ters çevrilip içindeki M'ler W'ye, W'ler M'ye çevrildiğinde aynı kalıyorsa diziye yansımalı (reflexive) denir. Örneğin MXW, WXXM ve XWXMX yansımalıdır, MXM ve XMXX değildir. r(n) uzunluğu n olan geçerli ve yansımalı dizilerin sayısıdır. Uzunluğu tek olan yansımalı bir dizinin ortadaki harfi ne olmalıdır? Gerekçelendirin. Buradan
 
-$$r(n) = \begin{cases} x\left(\frac{n+1}{2}\right) & n \text{ tek} \\ x\left(\frac{n}{2}\right) & n \text{ çift} \end{cases}$$
+$$r(n) = \begin{cases} x\left(\frac{n+1}{2}\right) & n \text{ tek} \cr x\left(\frac{n}{2}\right) & n \text{ çift} \end{cases}$$
 
 olduğunu gösterin.
 
@@ -77,7 +77,7 @@ $$g(n) = \frac{(1+\sqrt{2})^{n+1} + (1-\sqrt{2})^{n+1}}{2}, \qquad m(n) = \frac{
 
 (1+√2)(1−√2) = −1 kullanılarak n ≥ 1 için:
 
-$$g(n)^2 - 2\,m(n+1)^2 = (-1)^{n+1}$$
+$$g(n)^2 - 2\thinspace m(n+1)^2 = (-1)^{n+1}$$
 
 Bu ifade n tek iken Pell denklemi (x² − 2y² = 1), n çift iken negatif Pell denklemi (x² − 2y² = −1) biçimindedir. Her iki tarafı m(n+1)² ile bölünce:
 

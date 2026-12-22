@@ -10,11 +10,11 @@ Ayçiçeği tablasındaki tohumlar boşluk bırakmadan nasıl dizilir, ve neden 
 
 1. **Altın açı.** Tam tur altın oranla bölünür, küçük parça alınır:
 
-$$\varphi = \frac{1+\sqrt{5}}{2}, \qquad \alpha = 360^\circ\,(2-\varphi) = \pi\,(3-\sqrt{5})\ \text{rad} \approx 137.508^\circ$$
+$$\varphi = \frac{1+\sqrt{5}}{2}, \qquad \alpha = 360^\circ\thinspace (2-\varphi) = \pi\thinspace (3-\sqrt{5})\ \text{rad} \approx 137.508^\circ$$
 
 2. **Açı ve yarıçap.** $n$. tohum bir öncekinden $\alpha$ kadar döner. Her tohum aynı alanı kaplasın diye ilk $n$ tohumun kapladığı alan $n$ ile orantılıdır, $\pi r^2 \propto n$, yani yarıçap $\sqrt{n}$ ile büyür:
 
-$$\theta_n = n\,\alpha, \qquad r_n = c\sqrt{n}$$
+$$\theta_n = n\thinspace \alpha, \qquad r_n = c\sqrt{n}$$
 
 3. **Konum.**
 

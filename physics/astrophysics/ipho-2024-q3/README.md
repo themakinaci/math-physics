@@ -32,19 +32,19 @@ Konumlar x₁ = −aM₂/(M₁+M₂), x₂ = aM₁/(M₁+M₂); dairesel yörün
 
 **A-1.**
 
-$$\varphi(x,y) = -\frac{GM_1}{\sqrt{\left(x+\frac{aM_2}{M_1+M_2}\right)^2+y^2}} - \frac{GM_2}{\sqrt{\left(x-\frac{aM_1}{M_1+M_2}\right)^2+y^2}} - \frac{G(M_1+M_2)}{2a^3}\,(x^2+y^2)$$
+$$\varphi(x,y) = -\frac{GM_1}{\sqrt{\left(x+\frac{aM_2}{M_1+M_2}\right)^2+y^2}} - \frac{GM_2}{\sqrt{\left(x-\frac{aM_1}{M_1+M_2}\right)^2+y^2}} - \frac{G(M_1+M_2)}{2a^3}\thinspace (x^2+y^2)$$
 
 **A-2.** φ(x, 0) iki kütlenin konumunda −∞'a iner, |x| → ∞ iken merkezkaç terimiyle yine −∞'a gider ve arada üç maksimum (Lagrange noktaları) vardır: L₁ iki kütle arasında, hafif kütleye (M₂) daha yakın; L₂ M₂'nin, L₃ M₁'in dışında. M₁ > M₂ için φ(L₁) < φ(L₂) < φ(L₃); gaz önce L₁'den taşar. M₂ = M₁/3 için φ(L₁), φ(L₂), φ(L₃) = −2.580, −2.374, −2.163 (GM₁/a biriminde). Düzlemde ayrıca L₄ ve L₅ (iki kütleyle eşkenar üçgen) vardır.
 
 **A-3.** M₂ = M₁/3: x₁ = −a/4, x₂ = 3a/4. L₁'de ∂φ/∂x = 0:
 
-$$\frac{GM_1}{(x+a/4)^2} - \frac{GM_2}{(3a/4-x)^2} = \frac{G(M_1+M_2)}{a^3}\,x \quad\Rightarrow\quad \frac{x_0}{a} = 0.3607 \approx 0.36$$
+$$\frac{GM_1}{(x+a/4)^2} - \frac{GM_2}{(3a/4-x)^2} = \frac{G(M_1+M_2)}{a^3}\thinspace x \quad\Rightarrow\quad \frac{x_0}{a} = 0.3607 \approx 0.36$$
 
 (kütle merkezinden; M₂'ye uzaklık 0.389a).
 
 **A-4.** Aktarım korunumlu: toplam kütle ve açısal momentum J = M₁M₂√(Ga/(M₁+M₂)) sabit. d(ln J)/dt = 0 ile
 
-$$\dot a = \frac{2a\beta\,(M_1-M_2)}{M_1M_2}, \qquad \dot P = \frac{6\pi\beta\,(M_1-M_2)}{M_1M_2}\sqrt{\frac{a^3}{G(M_1+M_2)}}$$
+$$\dot a = \frac{2a\beta\thinspace (M_1-M_2)}{M_1M_2}, \qquad \dot P = \frac{6\pi\beta\thinspace (M_1-M_2)}{M_1M_2}\sqrt{\frac{a^3}{G(M_1+M_2)}}$$
 
 M₁ > M₂ iken yıldızlar birbirinden uzaklaşır, dönem uzar.
 
@@ -78,21 +78,21 @@ M₁ ≤ M₂ ise her M₁′ > 0 için sistem bağlı kalır. PSR J2215+5135 i�
 
 **B-2.** dp/dr = ρg, g = −Gm/r², dm/dr = 4πr²ρ ve dp/dr = Kγρ^(γ−1) dρ/dr:
 
-$$\frac{d}{dr}\left[r^2\rho^{\gamma-2}\frac{d\rho}{dr}\right] + \frac{4\pi G}{K\gamma}\,r^2\rho = 0, \qquad h_1 = r^2\rho^{\gamma-2},\quad h_2 = \frac{4\pi G r^2}{K\gamma}$$
+$$\frac{d}{dr}\left[r^2\rho^{\gamma-2}\frac{d\rho}{dr}\right] + \frac{4\pi G}{K\gamma}\thinspace r^2\rho = 0, \qquad h_1 = r^2\rho^{\gamma-2},\quad h_2 = \frac{4\pi G r^2}{K\gamma}$$
 
 **B-3.** Boyut analizi (kg, m, s üsleri): l = −1/2, m = 1/2, n = −1, yani r₀ = √(pc/G)/ρc.
 
 **B-4.** x = r/r₀, u = ρ/ρc, pc = Kρc^γ:
 
-$$\frac{d}{dx}\left[x^2u^{\gamma-2}\frac{du}{dx}\right] + \frac{4\pi}{\gamma}\,x^2u = 0, \qquad A_1 = x^2u^{\gamma-2},\quad A_2 = \frac{4\pi x^2}{\gamma}$$
+$$\frac{d}{dx}\left[x^2u^{\gamma-2}\frac{du}{dx}\right] + \frac{4\pi}{\gamma}\thinspace x^2u = 0, \qquad A_1 = x^2u^{\gamma-2},\quad A_2 = \frac{4\pi x^2}{\gamma}$$
 
 **B-5.** γ = 2'de f = xu koyunca denklem f″ + 2πf = 0 olur; f(0) = 0 ve u(0) = 1 koşullarıyla
 
-$$f(x) = \frac{\sin(\sqrt{2\pi}\,x)}{\sqrt{2\pi}}$$
+$$f(x) = \frac{\sin(\sqrt{2\pi}\thinspace x)}{\sqrt{2\pi}}$$
 
 **B-6.** Merkez yakınındaki seri açılım
 
-$$\frac{du}{dx} = -\frac{4\pi}{3\gamma}\,x + \frac{26-10\gamma}{5}\left(\frac{2\pi}{3\gamma}\right)^2 x^3 + O(x^5)$$
+$$\frac{du}{dx} = -\frac{4\pi}{3\gamma}\thinspace x + \frac{26-10\gamma}{5}\left(\frac{2\pi}{3\gamma}\right)^2 x^3 + O(x^5)$$
 
 Sorudaki eğri raster bir şekil; `tools/sekil2.py` ile sayısallaştırıldı (eksenler ve etiketli ana ızgara çizgileriyle ölçeklendi, eğri izlenerek okundu; veri `data/sekil2_egri.txt`). x = 0 civarına a₀ + a₁x + a₃x³ uydurunca a₁ = −2.513 ve
 
@@ -104,11 +104,11 @@ $$\gamma = -\frac{4\pi}{3a_1} = 1.667 \approx \frac{5}{3}$$
 
 **B-8.** İnce kabuğun birim hacmi için ρ̃ d²r̃/dt² = ρ̃g̃ − ∂p̃/∂r̃ (basınç gradyanı dışa, çekim içe):
 
-$$\frac{d^2\tilde r}{dt^2} = \tilde g - K\gamma\,\tilde\rho^{\gamma-2}\,\frac{\partial\tilde\rho}{\partial\tilde r}$$
+$$\frac{d^2\tilde r}{dt^2} = \tilde g - K\gamma\thinspace \tilde\rho^{\gamma-2}\thinspace \frac{\partial\tilde\rho}{\partial\tilde r}$$
 
 **B-9.** ∂ρ̃/∂r̃ = (1 − 4ε) dρ/dr (r'de, kabuğun denge yarıçapında) ve dengede Kγρ^(γ−2)dρ/dr = g olduğundan basınç terimi g[1 − (3γ − 2)ε] olur. r ε̈ = (3γ − 4)gε ve g = −(4/3)πGρc r ile
 
-$$\ddot\varepsilon = -\frac{4\pi G\rho_c}{3}\,(3\gamma-4)\,\varepsilon, \qquad \gamma > \frac{4}{3}, \qquad \omega = \sqrt{\frac{4\pi G\rho_c}{3}\,(3\gamma-4)}$$
+$$\ddot\varepsilon = -\frac{4\pi G\rho_c}{3}\thinspace (3\gamma-4)\thinspace \varepsilon, \qquad \gamma > \frac{4}{3}, \qquad \omega = \sqrt{\frac{4\pi G\rho_c}{3}\thinspace (3\gamma-4)}$$
 
 γ = 4/3 nötr sınırdır; γ < 4/3'te sapma üstel büyür. ω, merkez yakınındaki homolog (eş biçimli) salınımın frekansıdır.
 

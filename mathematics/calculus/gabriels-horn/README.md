@@ -20,15 +20,15 @@ olan bir dairedir. Ağız yarıçapı 1'dir; boru sonsuza uzanır ve incelir ama
 
 Kesit alanı $A(x) = \pi r^2 = \pi / x^2$. Üst sınır $L$ alınıp $L \to \infty$ limitine bakılır:
 
-$$V(L) = \pi \int_1^{L} x^{-2}\,dx = \pi \left[-\frac{1}{x}\right]_1^{L} = \pi \left(1 - \frac{1}{L}\right)$$
+$$V(L) = \pi \int_1^{L} x^{-2}\thinspace dx = \pi \left[-\frac{1}{x}\right]_1^{L} = \pi \left(1 - \frac{1}{L}\right)$$
 
 $$V = \lim_{L \to \infty} V(L) = \pi$$
 
 ## Yüzey alanı: sonsuz
 
-Dönel yüzey alanı formülü $S = 2\pi \int y \sqrt{1 + (y')^2}\,dx$. Burada $y' = -1/x^2$, $(y')^2 = 1/x^4$:
+Dönel yüzey alanı formülü $S = 2\pi \int y \sqrt{1 + (y')^2}\thinspace dx$. Burada $y' = -1/x^2$, $(y')^2 = 1/x^4$:
 
-$$S(L) = 2\pi \int_1^{L} \frac{1}{x} \sqrt{1 + \frac{1}{x^4}}\,dx$$
+$$S(L) = 2\pi \int_1^{L} \frac{1}{x} \sqrt{1 + \frac{1}{x^4}}\thinspace dx$$
 
 $\sqrt{1 + 1/x^4} > 1$ olduğundan integral, daha küçük bir integralle alttan sınırlanır (karşılaştırma testi). $L > 1$ için:
 
@@ -40,7 +40,7 @@ $L \to \infty$ iken $\ln L \to \infty$, dolayısıyla $S = \infty$.
 
 $t = x^2$ dönüşümüyle integralin ilkel fonksiyonu bulunur:
 
-$$\int \frac{1}{x}\sqrt{1 + \frac{1}{x^4}}\,dx = \frac{1}{2}\left(\operatorname{arsinh}(x^2) - \frac{\sqrt{x^4 + 1}}{x^2}\right) + C$$
+$$\int \frac{1}{x}\sqrt{1 + \frac{1}{x^4}}\thinspace dx = \frac{1}{2}\left(\operatorname{arsinh}(x^2) - \frac{\sqrt{x^4 + 1}}{x^2}\right) + C$$
 
 $$S(L) = \pi\left(\operatorname{arsinh}(L^2) - \frac{\sqrt{L^4 + 1}}{L^2} + \sqrt{2} - \operatorname{arsinh} 1\right)$$
 
@@ -50,7 +50,7 @@ $$\lim_{L \to \infty}\left(S(L) - 2\pi \ln L\right) = \pi\left(\ln 2 - 1 + \sqrt
 
 ## Neden
 
-$\int_1^\infty x^{-p}\,dx$ yalnızca $p > 1$ için yakınsar.
+$\int_1^\infty x^{-p}\thinspace dx$ yalnızca $p > 1$ için yakınsar.
 
 | Büyüklük | Büyük $x$ için integralin terimi | $p$ | Sonuç |
 |---|---|---:|---|
@@ -60,9 +60,9 @@ $\int_1^\infty x^{-p}\,dx$ yalnızca $p > 1$ için yakınsar.
 
 Hacim yarıçapın karesiyle küçüldüğü için toplam sonlu kalır. Yüzey alanı yarıçapın birinci kuvvetiyle küçülür; bu yeterince hızlı değildir.
 
-Aynı şey on katlarla daha açık görünür. $u = \log_{10} x$ alınırsa $dx = x \ln 10\,du$ olur. Birim on kat başına katkı yoğunluğu:
+Aynı şey on katlarla daha açık görünür. $u = \log_{10} x$ alınırsa $dx = x \ln 10\thinspace du$ olur. Birim on kat başına katkı yoğunluğu:
 
-$$\frac{dV}{du} = \frac{\pi \ln 10}{x}, \qquad \frac{dS}{du} = 2\pi \ln 10 \sqrt{1 + \frac{1}{x^4}} \;\approx\; 2\pi \ln 10 \approx 14.47$$
+$$\frac{dV}{du} = \frac{\pi \ln 10}{x}, \qquad \frac{dS}{du} = 2\pi \ln 10 \sqrt{1 + \frac{1}{x^4}} \thickspace \approx\thickspace  2\pi \ln 10 \approx 14.47$$
 
 Boru 1'den 10'a, 10'dan 100'e, 100'den 1000'e uzadıkça yüzey alanına her seferinde yaklaşık aynı miktar eklenir; sonsuz sayıda on kat olduğu için toplam sonsuzdur. Hacme eklenen miktar ise her on katta 10 kat küçülür. $[10^k, 10^{k+1}]$ aralıklarının gerçek katkıları:
 
