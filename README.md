@@ -7,10 +7,10 @@ Worked mathematics and physics problems: each one is solved and visualised in Py
 Matematik ve fizik problemlerinin çözümleri. Hesap ve görseller Python ile yapılır; bazı problemlerde sonuçlar Julia ile ikinci kez hesaplanır ve Lean 4 ile biçimsel olarak ispatlanır. Her problem kendi klasöründedir: problem, model, adım adım çözüm ve kaynak `README.md` içinde, kod `solve.py` içinde, görseller `output/` içinde.
 
 <p>
+  <img src="physics/nuclear/ipho-2015-q3/output/ipho-2015-q3.png" width="24%" alt="Nükleer reaktör tasarımı">
   <img src="physics/dynamics/dice-predictability/output/dice-predictability.png" width="24%" alt="Bardakta zar">
   <img src="physics/astrophysics/ipho-2024-q3/output/ipho-2024-q3.png" width="24%" alt="Kara dul pulsarı">
   <img src="mathematics/calculus/gabriels-horn/output/gabriels-horn.png" width="24%" alt="Cebrail'in Borusu">
-  <img src="mathematics/fractals/barnsley-fern/output/barnsley-fern.png" width="24%" alt="Barnsley eğreltiotu">
 </p>
 
 ## İçindekiler
@@ -21,6 +21,7 @@ Deponun ana konusu: Bir sistem nasıl hareket eder, küçük bir bozma ne zaman 
 
 | Konu | Problem | Dil |
 |---|---|---|
+| Reaktör fiziği | [Nükleer reaktör tasarımı (IPhO 2015, Teori 3)](physics/nuclear/ipho-2015-q3) | Python, Lean |
 | Rijit cisim dinamiği | [Bardakta zar: sonuç ne kadar önceden hesaplanabilir?](physics/dynamics/dice-predictability) | Python, C (MuJoCo) |
 | Yörünge dinamiği, yıldız kararlılığı | [Kara dul pulsarı (IPhO 2024, Teori 3)](physics/astrophysics/ipho-2024-q3) | Python, Lean |
 
