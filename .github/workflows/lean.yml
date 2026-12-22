@@ -19,6 +19,7 @@ jobs:
           - mathematics/combinatorics/oxford-mat-2009-q7/lean
           - physics/astrophysics/ipho-2024-q3/lean
           - physics/nuclear/ipho-2015-q3/lean
+          - physics/nuclear/point-kinetics/lean
     steps:
       - uses: actions/checkout@v5
       - uses: leanprover/lean-action@v1
