@@ -40,13 +40,13 @@ $L \to \infty$ iken $\ln L \to \infty$, dolayısıyla $S = \infty$.
 
 $t = x^2$ dönüşümüyle integralin ilkel fonksiyonu bulunur:
 
-$$\int \frac{1}{x}\sqrt{1 + \frac{1}{x^4}}\thinspace dx = \frac{1}{2}\left(\operatorname{arsinh}(x^2) - \frac{\sqrt{x^4 + 1}}{x^2}\right) + C$$
+$$\int \frac{1}{x}\sqrt{1 + \frac{1}{x^4}}\thinspace dx = \frac{1}{2}\left(\mathrm{arsinh}(x^2) - \frac{\sqrt{x^4 + 1}}{x^2}\right) + C$$
 
-$$S(L) = \pi\left(\operatorname{arsinh}(L^2) - \frac{\sqrt{L^4 + 1}}{L^2} + \sqrt{2} - \operatorname{arsinh} 1\right)$$
+$$S(L) = \pi\left(\mathrm{arsinh}(L^2) - \frac{\sqrt{L^4 + 1}}{L^2} + \sqrt{2} - \mathrm{arsinh}(1)\right)$$
 
-Büyük $L$ için $\operatorname{arsinh}(L^2) \approx \ln(2L^2)$ olduğundan alan ile alt sınır arasındaki fark bir sabite yerleşir:
+Büyük $L$ için $\mathrm{arsinh}(L^2) \approx \ln(2L^2)$ olduğundan alan ile alt sınır arasındaki fark bir sabite yerleşir:
 
-$$\lim_{L \to \infty}\left(S(L) - 2\pi \ln L\right) = \pi\left(\ln 2 - 1 + \sqrt{2} - \operatorname{arsinh} 1\right) \approx 0.70996$$
+$$\lim_{L \to \infty}\left(S(L) - 2\pi \ln L\right) = \pi\left(\ln 2 - 1 + \sqrt{2} - \mathrm{arsinh}(1)\right) \approx 0.70996$$
 
 ## Neden
 
@@ -150,4 +150,4 @@ P. Mancosu, E. Vailati, "Torricelli's Infinitely Long Solid and Its Philosophica
 
 ---
 
-**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges: for the horn cut at $x = L > 1$ the surface area exceeds $2\pi \ln L$. Every tenfold increase in $x$ adds more than $2\pi \ln 10 \approx 14.47$ to the area, while the volume added shrinks tenfold. `solve.py` draws the horn on a logarithmic axis, plots these per-decade contributions, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\operatorname{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \operatorname{arsinh} 1)$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
+**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges: for the horn cut at $x = L > 1$ the surface area exceeds $2\pi \ln L$. Every tenfold increase in $x$ adds more than $2\pi \ln 10 \approx 14.47$ to the area, while the volume added shrinks tenfold. `solve.py` draws the horn on a logarithmic axis, plots these per-decade contributions, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\mathrm{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \mathrm{arsinh}(1))$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
