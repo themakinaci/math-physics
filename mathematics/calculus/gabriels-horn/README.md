@@ -62,7 +62,7 @@ Hacim yarıçapın karesiyle küçüldüğü için toplam sonlu kalır. Yüzey a
 
 Aynı şey on katlarla daha açık görünür. $u = \log_{10} x$ alınırsa $dx = x \ln 10\thinspace du$ olur. Birim on kat başına katkı yoğunluğu:
 
-$$\frac{dV}{du} = \frac{\pi \ln 10}{x}, \qquad \frac{dS}{du} = 2\pi \ln 10 \sqrt{1 + \frac{1}{x^4}} \thickspace \approx\thickspace  2\pi \ln 10 \approx 14.47$$
+$$\frac{dV}{du} = \frac{\pi \ln 10}{x}, \qquad \frac{dS}{du} = 2\pi \ln 10 \sqrt{1 + \frac{1}{x^4}} \approx2\pi \ln 10 \approx 14.47$$
 
 Boru 1'den 10'a, 10'dan 100'e, 100'den 1000'e uzadıkça yüzey alanına her seferinde yaklaşık aynı miktar eklenir; sonsuz sayıda on kat olduğu için toplam sonsuzdur. Hacme eklenen miktar ise her on katta 10 kat küçülür. $[10^k, 10^{k+1}]$ aralıklarının gerçek katkıları:
 
@@ -150,4 +150,4 @@ P. Mancosu, E. Vailati, "Torricelli's Infinitely Long Solid and Its Philosophica
 
 ---
 
-**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges: for the horn cut at $x = L > 1$ the surface area exceeds $2\pi \ln L$. Every tenfold increase in $x$ adds more than $2\pi \ln 10 \approx 14.47$ to the area, while the volume added shrinks tenfold. `solve.py` draws the horn on a logarithmic axis, plots these per-decade contributions, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\mathrm{arsinh} L^2 - \sqrt{L^4+1}/L^2 + \sqrt{2} - \mathrm{arsinh}(1))$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
+**English.** Gabriel's horn is the surface of revolution of $y = 1/x$, $x \geq 1$. Its volume is $\pi$, but its surface area diverges: for the horn cut at $x = L > 1$ the surface area exceeds $2\pi \ln L$. Every tenfold increase in $x$ adds more than $2\pi \ln 10 \approx 14.47$ to the area, while the volume added shrinks tenfold. `solve.py` draws the horn on a logarithmic axis, plots these per-decade contributions, and computes both quantities up to $L = 10^6$. The closed form $S(L) = \pi(\mathrm{arsinh}(L^2) - \sqrt{L^4+1}/L^2 + \sqrt{2} - \mathrm{arsinh}(1))$ is checked in Julia, and both results (volume $= \pi$, surface integral $= \infty$) are formally proved in Lean 4 with Mathlib.
