@@ -19,3 +19,12 @@ egik carpma v_t 1.0 m/s mu 0.5: e_n 0.505, v_t' benzetim 0.307 m/s, kati cisim 0
 egik carpma v_t 2.0 m/s mu 0.2: e_n 0.544, v_t' benzetim 1.689 m/s, kati cisim 1.691 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 1.689 m/s
 egik carpma v_t 2.0 m/s mu 0.3: e_n 0.561, v_t' benzetim 1.529 m/s, kati cisim 1.531 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 1.529 m/s
 egik carpma v_t 2.0 m/s mu 0.5: e_n 0.577, v_t' benzetim 1.207 m/s, kati cisim 1.210 m/s, omega_y -0.1 rad/s, alt yuzun kayma hizi 1.207 m/s
+yapisma dampratio 0.500 timeconst 0.5 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.088, e_n^2 0.085
+yapisma dampratio 0.500 timeconst 1.0 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.087, e_n^2 0.083
+yapisma dampratio 0.500 timeconst 2.0 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.086, e_n^2 0.081
+yapisma dampratio 0.250 timeconst 0.5 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.254, e_n^2 0.251
+yapisma dampratio 0.250 timeconst 1.0 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.252, e_n^2 0.247
+yapisma dampratio 0.250 timeconst 2.0 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.254, e_n^2 0.249
+yapisma dampratio 0.075 timeconst 0.5 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.639, e_n^2 0.630
+yapisma dampratio 0.075 timeconst 1.0 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.636, e_n^2 0.620
+yapisma dampratio 0.075 timeconst 2.0 ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani 0.631, e_n^2 0.630

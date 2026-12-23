@@ -6,7 +6,8 @@
 3) Eğik çarpma: düz yüzle v_n = 1 m/s. Katı cisim, dönmesiz Coulomb öngörüsü
    v_t' = max(0, v_t − μ(1 + e)v_n); 0 yapışma demektir, e aynı çarpmada ölçülen değerdir.
    Açısal hız ω_y ve alt yüzün kayma hızı v_t' − ω_y·A/2 birlikte yazılır.
-4) En derin nüfuz.
+4) Yapışma: katı cisimde kaymanın duracağı çarpmada kalan teğet hız oranı; yumuşak temas için e² beklenir.
+5) En derin nüfuz.
 """
 import math
 import numpy as np
@@ -104,6 +105,12 @@ def main():
             e, vx, _, wy, vn = carpma(m, d, 1.0, vt=vt)
             print("egik carpma v_t %.1f m/s mu %.1f: e_n %.3f, v_t' benzetim %.3f m/s, kati cisim %.3f m/s, omega_y %.1f rad/s, alt yuzun kayma hizi %.3f m/s"
                   % (vt, mu, e, vx, max(0.0, vt - mu * (1 + e) * vn), round(wy, 1) + 0.0, vx - wy * A / 2))
+    for dr in (0.5, 0.25, 0.075):
+        for tc in (0.0005, 0.001, 0.002):
+            dt = min(DT, tc / 64)
+            m = mujoco.MjModel.from_xml_string(model.mjcf(dt=dt, timeconst=tc, dampratio=dr, mu=0.5))
+            e, vx, *_ = carpma(m, mujoco.MjData(m), 1.0, vt=0.1)
+            print("yapisma dampratio %.3f timeconst %.1f ms (v_t 0.1 m/s, mu 0.5): kalan kayma orani %.3f, e_n^2 %.3f" % (dr, tc * 1e3, vx / 0.1, e * e))
 
 
 if __name__ == "__main__":

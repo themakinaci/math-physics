@@ -60,7 +60,7 @@ Yakınsama denetimi (T_s = 1 s, son üst yüzün başlangıçtakiyle aynı olma 
 | orta (10 mm) | 0.917 | 0.897 | 0.895 |
 | şiddetli (20 mm) | 0.170 | 0.170 | 0.158 |
 
-Farklar istatistik olarak ayırt edilemiyor. Bu iki hücrede (e = 0.5, μ = 0.3) 64 → 256 için "aynı" oranında yaklaşık 6.5 puana, "yan" oranında yaklaşık 10 puana kadar bir etki dışlanamıyor. Duvarla birlikte kubbenin çevresel parça sayısı da artar; kubbedeki halka sayısı (8) ve zarın ağı sabittir (SONUC.md, Bölüm 3b).
+Farklar istatistik olarak ayırt edilemiyor. Bu iki hücrede (e = 0.5, μ = 0.3) 64 → 256 için "aynı" oranında yaklaşık 6.5, "karşı" oranında 7, "yan" oranında 10 puana kadar bir etki dışlanamıyor. Duvarla birlikte kubbenin çevresel parça sayısı da artar; kubbedeki halka sayısı (8) ve zarın ağı sabittir (SONUC.md, Bölüm 3b).
 
 ### 3. Kopya testi: ayrışma sonrası sonuç bağımsız mı?
 
@@ -81,7 +81,7 @@ Bu modelde ve ölçülen düzende:
 3. Bir tahmincinin karşılaştırılacağı taban, bildiği bilgiye koşullu en büyük olasılıktır. Başlangıç yüzü tekdüze rastgele seçilip gizlenirse taban 1/6'dır; tek bir doğru tahmin (olasılığı %16.7) bu tabanı aşmanın kanıtı değildir. Örneğin kör bir düzenekte 10 denemede en az 5 isabetin şansla gelme olasılığı 0.0155'tir.
 4. Sallamanın son kesrine, bırakmaya ve durulmaya ait bilgiyi kullanan bir tahmincinin şanstan iyi olması bu sonuçlarla dışlanmaz: o pencerede sonuç zaten büyük ölçüde belirlenmiştir.
 
-Sınırlar: Sonuçlar yalnız benzetime aittir, gerçek bir zar ve bardakla deney yapılmadı. e ve μ ölçülmedi, aralık olarak tarandı; bardak hareketi tek düzlemde ve idealdir (iki öteleme, bir dönme); temas yumuşaktır (1 ms), bu yüzden katı cisimde kaymanın duracağı çarpmalarda teğet hızın yaklaşık dörtte biri kalır (SONUC.md, Bölüm 3c); zar çokyüzlü bir ağdır; 10⁻⁶'nın altındaki farklar için iddia kurulmaz; ses fiziği modellenmedi. Bütün sayılar, belirsizlikler, denetimler ve kapsam sınırları [SONUC.md](SONUC.md) içindedir.
+Sınırlar: Sonuçlar yalnız benzetime aittir, gerçek bir zar ve bardakla deney yapılmadı. e ve μ ölçülmedi, aralık olarak tarandı; bardak hareketi tek düzlemde ve idealdir (iki öteleme, bir dönme); temas modeli yumuşaktır: katı cisimde kaymanın duracağı çarpmalarda teğet hızın yaklaşık e² kadarı kalır (e = 0.5'te dörtte biri, e = 0.8'de yaklaşık üçte ikisi; SONUC.md, Bölüm 3c); zar çokyüzlü bir ağdır; 10⁻⁶'nın altındaki farklar için iddia kurulmaz; ses fiziği modellenmedi. Bütün sayılar, belirsizlikler, denetimler ve kapsam sınırları [SONUC.md](SONUC.md) içindedir.
 
 ## Denetim
 

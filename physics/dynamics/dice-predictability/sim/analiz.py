@@ -55,7 +55,7 @@ def sinif(r):
 
 def eslesmis(x, y):
     """Ortak BK'lerde y - x oran farkı, %95 GA (normal yaklaşım), uyumsuz çiftler ve tam McNemar p."""
-    x, y = np.array(x), np.array(y); n = len(x)
+    x, y = np.asarray(x, dtype=bool), np.asarray(y, dtype=bool); n = len(x)
     b10 = int((x & ~y).sum()); b01 = int((~x & y).sum())
     fark = (b01 - b10) / n
     sh = math.sqrt(b10 + b01 - (b01 - b10) ** 2 / n) / n
@@ -68,10 +68,11 @@ def stuart_maxwell(x, y, duzeyler):
     dz = list(duzeyler); T = np.zeros((len(dz), len(dz)))
     for u, v in zip(x, y):
         T[dz.index(u), dz.index(v)] += 1
-    d = (T.sum(1) - T.sum(0))[:-1]
-    V = (np.diag(T.sum(1) + T.sum(0)) - T - T.T)[:-1, :-1]
-    q = float(d @ np.linalg.solve(V, d))
-    return len(dz) - 1, q, stats.chi2.sf(q, len(dz) - 1)
+    d = T.sum(1) - T.sum(0)
+    V = np.diag(T.sum(1) + T.sum(0)) - T - T.T
+    sd = int(np.linalg.matrix_rank(V))      # genelde düzey sayısı - 1; uyumsuz çifti olmayan düzey varsa daha az
+    q = float(d @ np.linalg.pinv(V) @ d)
+    return sd, q, stats.chi2.sf(q, sd) if sd else 1.0
 
 
 if __name__ == "__main__":
