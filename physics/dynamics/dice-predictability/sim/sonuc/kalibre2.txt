@@ -1,0 +1,12 @@
+dampratio 0.250 dt 0.03125 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.510 0.512 0.497 0.510 | e kose kutle (0.7/1.4): 0.492 0.488 | en derin nufuz -0.354 mm
+dampratio 0.250 dt 0.01562 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.503 0.505 0.508 0.504 | e kose kutle (0.7/1.4): 0.503 0.499 | en derin nufuz -0.352 mm
+dampratio 0.075 dt 0.03125 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.818 0.816 0.793 0.812 | e kose kutle (0.7/1.4): 0.786 0.777 | en derin nufuz -0.134 mm
+dampratio 0.075 dt 0.01562 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.805 0.804 0.808 0.799 | e kose kutle (0.7/1.4): 0.800 0.789 | en derin nufuz -0.132 mm
+dampratio 0.500 dt 0.03125 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.284 0.293 0.288 0.296 | e kose kutle (0.7/1.4): 0.282 0.283 | en derin nufuz -0.542 mm
+dampratio 0.500 dt 0.01562 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.282 0.290 0.295 0.294 | e kose kutle (0.7/1.4): 0.289 0.290 | en derin nufuz -0.539 mm
+mu 0.2 (esik 11.3°): 0.3 s'de kayma  8°: 0.019 mm  14°: 28.138 mm
+mu 0.3 (esik 16.7°): 0.3 s'de kayma  14°: 0.031 mm  20°: 28.275 mm
+mu 0.5 (esik 26.6°): 0.3 s'de kayma  24°: 0.023 mm  30°: 27.573 mm
+egik carpma mu 0.2: v_t' benzetim 0.694 m/s, Coulomb (kayan, donmesiz) 0.700 m/s, e_n 0.520
+egik carpma mu 0.3: v_t' benzetim 0.541 m/s, Coulomb (kayan, donmesiz) 0.550 m/s, e_n 0.520
+egik carpma mu 0.5: v_t' benzetim 0.307 m/s, Coulomb (kayan, donmesiz) 0.250 m/s, e_n 0.512

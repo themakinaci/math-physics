@@ -14,7 +14,7 @@ Rijit cisim benzetimi, MuJoCo 4.1.0 (C arayüzü), `sim/` klasöründe.
 
 - Zar: kenarı 16 mm, kenarları 1.5 mm yarıçapla yuvarlatılmış akrilik küp, m = 4.72 g; eylemsizlik tensörü küp simetrisi nedeniyle izotrop.
 - Bardak: iç yarıçapı 40 mm, 50 mm silindir ve yarım küre kubbe. Kinematik olarak sürülür: kaldırma 0.3 s, sallama T_s (yatayda 20 mm ve 4 Hz; düşeyde B genliği, 4 Hz; 10° eğim), bırakma 0.3 s.
-- Temas: yumuşak kısıt (zaman sabiti 1 ms), çarpma katsayısı e ve Coulomb sürtünmesi μ. e, düşürme testiyle sönüm oranından ayarlandı (e = 0.29 / 0.50 / 0.80).
+- Temas: yumuşak kısıt (zaman sabiti 1 ms), çarpma katsayısı e ve Coulomb sürtünmesi μ. e, benzetimdeki düşürme testiyle sönüm oranından ayarlandı (e = 0.29 / 0.50 / 0.80); betik `sim/kalibre2.py`, çıktısı `sim/sonuc/kalibre2.txt`. Bu ayar gerçek bir zarın ölçümüne dayanmaz.
 - Adım: 0.015625 ms. Daha kaba adımların sallamaya yapay enerji kattığı ölçüldü; bu adım, yarısıyla istatistik olarak ayırt edilemiyor.
 - Taban değerler e = 0.5, μ = 0.3. B = 10 mm "orta", B = 20 mm "şiddetli" sallama olarak adlandırılır.
 
@@ -53,6 +53,15 @@ Son üst yüzün başlangıçtaki üst yüzle aynı olma oranı (400 başlangı�
 
 Şiddetli sallamada T_s ≥ 1 s'de aynı / karşı / yan yüz dağılımı (1/6, 1/6, 4/6) ile tutarlıdır. Orta sallamada zar yavaş karışır. Karışma hızı e ve μ'ye güçlü biçimde bağlıdır: orta sallamada T_s = 1 s'de oran e ve μ'ye göre 0.22 ile 1.00 arasındadır.
 
+Yakınsama denetimi (T_s = 1 s, son üst yüzün başlangıçtakiyle aynı olma oranı, her sütunda aynı 400 başlangıç koşulu):
+
+| Bardak duvarındaki blok sayısı | 64 | 128 | 256 |
+|---|---|---|---|
+| orta (10 mm) | 0.917 | 0.897 | 0.895 |
+| şiddetli (20 mm) | 0.170 | 0.170 | 0.158 |
+
+Farklar istatistik olarak ayırt edilemiyor; yaklaşık 6.5 puana kadar bir etki dışlanamıyor (SONUC.md, Bölüm 3b).
+
 ### 3. Kopya testi: ayrışma sonrası sonuç bağımsız mı?
 
 Şiddetli sallama, T_s = 1 s. 30 başlangıç koşulunun her biri için 10 kopya; kopyalar t = 0.5 s'de 12 boyutlu durumda 10⁻⁶ bozulur. Kopyanın referansla aynı yüzü verme oranı 0.137 (önyükleme %95 [0.097, 0.180]); aynı başlangıç yüzüne koşullu iki bağımsız çekim için beklenen değer 0.167'dir.
@@ -72,7 +81,7 @@ Bu modelde ve ölçülen düzende:
 3. Bir tahmincinin karşılaştırılacağı taban, bildiği bilgiye koşullu en büyük olasılıktır. Başlangıç yüzü tekdüze rastgele seçilip gizlenirse taban 1/6'dır; tek bir doğru tahmin (olasılığı %16.7) bu tabanı aşmanın kanıtı değildir. Örneğin kör bir düzenekte 10 denemede en az 5 isabetin şansla gelme olasılığı 0.0155'tir.
 4. Sallamanın son kesrine, bırakmaya ve durulmaya ait bilgiyi kullanan bir tahmincinin şanstan iyi olması bu sonuçlarla dışlanmaz: o pencerede sonuç zaten büyük ölçüde belirlenmiştir.
 
-Sınırlar: e, μ ve bardak hareketi ölçülmedi, aralık olarak tarandı; temas yumuşak (1 ms) ve zar çokyüzlü bir ağdır; 10⁻⁶'nın altındaki farklar için iddia kurulmaz; ses fiziği modellenmedi. Bütün sayılar, belirsizlikler, denetimler ve kapsam sınırları [SONUC.md](SONUC.md) içindedir.
+Sınırlar: Sonuçlar yalnız benzetime aittir, gerçek bir zar ve bardakla deney yapılmadı. e ve μ ölçülmedi, aralık olarak tarandı; bardak hareketi tek düzlemde ve idealdir (iki öteleme, bir dönme); temas yumuşak (1 ms) ve zar çokyüzlü bir ağdır; 10⁻⁶'nın altındaki farklar için iddia kurulmaz; ses fiziği modellenmedi. Bütün sayılar, belirsizlikler, denetimler ve kapsam sınırları [SONUC.md](SONUC.md) içindedir.
 
 ## Denetim
 
@@ -80,7 +89,7 @@ Model, kod ve sonuçlar adım adım ikinci bir model (Gemini) ile denetlendi: te
 
 ## Çalıştırma
 
-Görseller ve özet sayılar (ham çıktıları okur, benzetim çalıştırmaz):
+Görseller ve özet sayılar (ham çıktıları okur, benzetim çalıştırmaz). `solve.py` çizim düzenini deponun kökündeki `common/style.py` dosyasından alır; bu klasör tek başına indirilirse çalışmaz, deponun tamamı gerekir.
 
 ```
 pip install -r ../../../requirements.txt
@@ -95,10 +104,12 @@ pip install mujoco==4.1.0 numpy scipy
 D=$(python -c "import mujoco,os;print(os.path.dirname(mujoco.__file__))")
 gcc -O3 -march=native -o kosucu2 kosucu2.c -I$D/include -L$D -l:libmujoco.so.4.1.0 -Wl,-rpath,$D -lm
 python model.py art_temel.xml dt=1.5625e-5
+python kalibre2.py         # temas ayarı: e, μ, eğik çarpma
 python ana.py ana          # karışma eğrisi
 python ana.py duyar        # e, μ duyarlılığı
 python ana.py e08_dt       # e = 0.8 için zaman adımı denetimi
-python analiz.py ana       # özet
+python ana.py duvar        # 128 ve 256 duvar bloğu
+python analiz.py ana       # özet (duyar, e08_dt ve duvar için de)
 python ucus.py 0.02 30 0.5 art_temel.xml 1.5625e-5    # ayrışma
 python kopru2.py -0.8 1e-6     # kopya testi; bozma anı t = 0.3 + T_s + ofset = 0.5 s
 ```

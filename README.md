@@ -59,7 +59,7 @@ Julia ve Lean kurulumu ilgili problemin README'sindeki "Çalıştırma" bölüm�
 
 Her commit'te GitHub Actions bütün `solve.py` dosyalarını çalıştırır; Lean klasörlerinden biri değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
 
-Görseller ortak bir düzenle çizilir (`common/style.py`): solda çizim, sağda adım adım işlem. Inter yazı tipi kuruluysa kullanılır, değilse varsayılan yazı tipine geçilir.
+Görseller ortak bir düzenle çizilir (`common/style.py`): solda çizim, sağda adım adım işlem. Inter yazı tipi kuruluysa kullanılır, değilse varsayılan yazı tipine geçilir. Bir problem klasörü tek başına indirilirse `solve.py` çalışmaz; deponun kökündeki `common/` klasörü de gerekir.
 
 ## Klasör yapısı
 

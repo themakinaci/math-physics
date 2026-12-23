@@ -1,6 +1,6 @@
 # Bardakta zar: asıl koşu sonuçları (18.12.2026)
 
-Kod (sim/ klasöründe): `model.py` (MJCF üretici), `kosucu2.c` (C koşucusu), `ortak.py` (ortak yardımcılar), `ana.py` (asıl koşu), `analiz.py` (özet), `ucus.py` (ayrışma, Bölüm 4), `kopru2.py` (kopya testleri, Bölüm 4b–4c). Ham çıktılar `sonuc/*.txt`. Ondalık ayırıcı nokta.
+Kod (sim/ klasöründe): `model.py` (MJCF üretici), `kosucu2.c` (C koşucusu), `ortak.py` (ortak yardımcılar), `kalibre2.py` (temas ayarı, çıktısı `sonuc/kalibre2.txt`), `ana.py` (asıl koşu), `analiz.py` (özet), `ucus.py` (ayrışma, Bölüm 4), `kopru2.py` (kopya testleri, Bölüm 4b–4c). Ham çıktılar `sonuc/*.txt`. Ondalık ayırıcı nokta.
 
 ## Sabitler
 Zar a = 16 mm, r = 1.5 mm, m = 4.72 g. Bardak R = 40 mm, silindir 50 mm + yarım küre kubbe, 64 duvar bloğu. Temas timeconst 1 ms, condim 3. dt = 0.015625 ms. Sallama: kaldırma 0.3 s (5 cm), sallama T_s (x: 20 mm, 4 Hz; z: B, 4 Hz, faz 60°; eğim 10°, faz 90°; C² zarf, 0.15 s), bırakma 0.3 s, durulma en çok 3 s. Taban değerler e = 0.5, μ = 0.3. Başlangıç: zar tabanda oturtulmuş, üst yüz y₀, yaw ve konum (r ≤ 18 mm) rastgele.
@@ -53,6 +53,20 @@ Eşleştirilmiş McNemar (yüz değiştirme; BK numarasıyla eşleştirilmiş, g
 - Aynı B'deki dört duyarlılık hücresi aynı 300 başlangıç koşulunu kullanıyor (ortak rastgele sayılar); hücreler arasında bağımsızlık varsayılmadı.
 - Videodaki bardağın e, μ ve hareketi bilinmediği için videonun hangi rejimde olduğu söylenemez.
 
+## 3b. Duvar parçası denetimi (24.12.2026; T_s = 1.0 s, e = 0.5, μ = 0.3)
+Bardağın silindir duvarı düz bloklardan oluşur; kubbedeki enlem halkalarının parça sayısı da duvarla birlikte artar (halka sayısı 8'de sabit). Blok sayısı 64'ten 128 ve 256'ya çıkarıldı, öteki ayarlar ve 400 başlangıç koşulu asıl koşuyla aynı tutuldu.
+
+| B | blok | aynı | karşı | yan | olay/s |
+|---|---|---|---|---|---|
+| 10 mm | 64 | 0.917 [0.886, 0.941] | 0.013 | 0.070 | 13.5 |
+| 10 mm | 128 | 0.897 [0.864, 0.924] | 0.013 | 0.090 | 13.6 |
+| 10 mm | 256 | 0.895 [0.861, 0.921] | 0.007 | 0.098 | 13.6 |
+| 20 mm | 64 | 0.170 [0.137, 0.210] | 0.168 | 0.662 | 20.3 |
+| 20 mm | 128 | 0.170 [0.137, 0.210] | 0.185 | 0.644 | 20.3 |
+| 20 mm | 256 | 0.158 [0.125, 0.197] | 0.148 | 0.694 | 20.1 |
+
+64 ile 256 blok arasında, BK numarasıyla eşleştirilmiş "aynı" farkı ve %95 GA'sı: B = 10 mm'de −0.022 [−0.059, +0.014] (McNemar 33 / 24, p = 0.29), B = 20 mm'de −0.015 [−0.065, +0.035] (55 / 49, p = 0.62). Altı yüzün dağılımı da ayırt edilemiyor (ki-kare p = 0.94 ve 0.48). Blok sayısının etkisi görülmedi; bu eşdeğerlik kanıtı değildir, yaklaşık 6.5 puana kadar bir etki dışlanamıyor. 1 600 koşuda kaçan yok, belirsiz 2, 3 s içinde durmayan 1 (B = 20 mm, 128 blok). Özet: `python analiz.py duvar`.
+
 ## 4. Ayrışma (e = 0.5, μ = 0.3; T_s = 2.5 s; 30 BK; uçuşta bozma, t ≈ 0.5 s; 64 duvar bloklu model)
 Bozma düzlem içi: yatayda rastgele yönde δ₀·L/√2 öteleme ve düşey eksen etrafında δ₀/√2 dönme (L = a/2 = 8 mm), zarın t ≈ 0.5 s'den sonraki ilk temassız anında; dönmeden sonra açısal hız dünya çerçevesinde korunur. Uzaklık d = √((Δx/L)² + Δφ² + (Δv/V)² + (Δω/Ω)²), V = 0.5 m/s, Ω = V/L; Δφ göreli dönme açısı (2·atan2 ile), Δω dünya çerçevesinde. d(0) = δ₀ (δ₀ = 1e-6 için 5.7 nm öteleme ve 0.71 μrad dönme). Ölçülen eşik d > 0.1.
 
@@ -87,7 +101,7 @@ Sallama 0.3–1.3 s (son 0.15 s genliğin C² sönümü), ardından 0.3 s bırak
 - t = 0'da (tabanda) bozmanın uçuşa taşınıp taşınmadığı düz yüz dejenereliği nedeniyle (Adım 3c) ölçülmedi; iddialar sallama sırasındaki duruma aittir.
 
 ## 5. Anormal koşular
-7 800 koşuda 5 koşu (asıl 3, duyarlılık 1, dt denetimi 1) zarın duvar/kubbe bloğundan geçmesiyle (nüfuz 32–60 mm) "kaçan" olarak işaretlendi ve dışarıda bırakıldı (%0.06). Bunlar dışında 1 koşu 3 s içinde durmadı (B = 20 mm, μ = 0.5); sonucu sayıldı. Belirsiz (yaslanmış) 4.
+Bölüm 1–3'teki 7 800 koşuda 5 koşu (asıl 3, duyarlılık 1, dt denetimi 1) zarın duvar/kubbe bloğundan geçmesiyle (nüfuz 32–60 mm) "kaçan" olarak işaretlendi ve dışarıda bırakıldı (%0.06). Bunlar dışında 1 koşu 3 s içinde durmadı (B = 20 mm, μ = 0.5); sonucu sayıldı. Belirsiz (yaslanmış) 4.
 
 ## Kod denetimi düzeltmeleri (18.12)
 Son kodun bağımsız denetiminde bulunan ve düzeltilen hatalar; Bölüm 4 ve 4b–4c bu düzeltmelerle yeniden koşuldu, Bölüm 1–3 etkilenmedi (yeniden sayımla doğrulandı).
@@ -102,7 +116,7 @@ Son kodun bağımsız denetiminde bulunan ve düzeltilen hatalar; Bölüm 4 ve 4
 - İkinci kod denetimi (18.12): yukarıdaki düzeltmelerin hepsi doğru bulundu. Kalan sağlamlık eksikleri giderildi: ana.py'de model denetimi yalnız ilgili grubun bitmiş işlerine bakıyor; analiz.py eksik satırları atlıyor; kopru2.py model dosyasını model.py ile karşılaştırıyor, koşucu hata kodunu denetliyor, "hepsi aynı" sayımı 10 kopyanın hepsini istiyor (t = 1.1 s'de katı tanımla yeniden sayıldı: 7 / 30, değişmedi); ucus.py kaçan koşuları ve hata kodunu denetliyor, kullanılmayan büyüme hızı önyüklemesi kaldırıldı. Pilot betiği (pilot2.py) rapordan çıkarıldı; raporda kullanılan yardımcılar ortak.py'ye taşındı.
 
 ## Sonuç (iddia sınırı)
-Bütün maddeler bu modelle (ölçülmemiş e, μ ve bardak hareketi, yumuşak temas, çokyüzlü zar ağı) ve δ₀ ≥ 1e-6 için geçerlidir. Bölüm 1–3'teki koşu sayısı 7 800'dür; Bölüm 4–4c'deki ayrışma ve kopya koşuları buna dahil değildir.
+Bütün maddeler bu modelle (ölçülmemiş e, μ ve bardak hareketi, yumuşak temas, çokyüzlü zar ağı) ve δ₀ ≥ 1e-6 için geçerlidir. Bölüm 1–3'teki koşu sayısı 7 800'dür; Bölüm 3b'deki 1 600 koşu ile Bölüm 4–4c'deki ayrışma ve kopya koşuları buna dahil değildir.
 1. e = 0.5, μ = 0.3'te, sallama sırasında uçuştaki zarın durumuna verilen düzlem içi bozma, B = 20 mm'de δ₀ = 1e-2…1e-5 için d > 0.1 eşiğini medyan 0.08–0.09 s'de (üç çözücü ayarında; bozmadan sonraki ilk sert çarpmanın medyanı 0.078 s ile aynı mertebe), δ₀ = 1e-6 için 0.10–0.15 s'de aşıyor. B = 10 mm'de δ₀ = 1e-2…1e-6 için medyan süre 0.09–0.10 s (yalnız temel ayar). Ayrışma koşuları T_s = 2.5 s ile yapıldı (Bölüm 4).
 2. B = 20 mm, e = 0.5, μ = 0.3, T_s = 1 s hücresinde: sallamanın ilk kısmındaki (t = 0.5 s) durum 1e-6 hassasiyetle bilinse bile sonuç, y₀'a koşullu karışma dağılımından bağımsız bir çekilişten ayırt edilemiyor (yaklaşık 1 puana kadar artık uyum dışlanamıyor). 1e-3 hassasiyetle bilinen durum bitişten 0.4 s önce şanstan ayırt edilemiyor (yaklaşık 4 puana kadar artık uyum dışlanamıyor); belirlenme bitişten önceki son ~0.4 s içinde gerçekleşiyor ve bitişte sonuç neredeyse tamamen belirlenmiş (0.980; BK düzeyinde muhafazakar alt sınır 0.779) (Bölüm 4c). Karışma dağılımı parametrelere bağlı (T_s = 1 s): şiddetli sallamada e = 0.5 (μ = 0.2, 0.3, 0.5) ve e = 0.8 (yalnız μ = 0.3; dt belirsizliği Bölüm 1) için (1/6, 1/6, 4/6) ile tutarlı, e = 0.3'te (yalnız μ = 0.3) değil (aynı 0.285); orta sallamada "aynı yüz" oranı e ve μ'ye göre 0.22–1.00.
 3. Karşılaştırma tabanı, tahmincinin bildiği bilgiye koşullu tek bir yüz için en büyük olasılıktır. y₀ tekdüze rastgele seçilip tahminciden gizlenirse ve düzenekte yüz yanlılığı yoksa taban 1/6'dır; y₀ biliniyorsa ve yan yüzler eşit olasılıklıysa (düzenekte yüz yanlılığı yok, başlangıç yaw'ı tekdüze dağılımlı ve tahminciden gizli; bu çalışmadaki gibi) taban max(aynı, karşı, yan/4)'tür. Tek bir doğru tahmin bu tabanı aşmanın kanıtı değildir (1/6 tabanında olasılığı %16.7). Gereken deneme sayısı iddia edilen isabete bağlıdır: örneğin y₀ gizli kör düzenekte 10 denemede en az 5 isabetin şansla olma olasılığı P(X ≥ 5) ≈ 0.0155.

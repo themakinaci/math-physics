@@ -5,6 +5,8 @@ Deneyler:
   e08_dt   : e = 0.8, B = 20 mm, T_s = 1.0 s, 300 BK, dt 0.015625 ve 0.0078125 ms
   ana      : B ∈ {10, 20} mm × T_s ∈ {0.3, 0.5, 0.75, 1.0, 1.5, 2.5} s × 400 BK
   duyar    : B ∈ {10, 20} mm, T_s = 1.0 s, (e, μ) ∈ {(0.3, 0.3), (0.8, 0.3), (0.5, 0.2), (0.5, 0.5)}, 300 BK
+  duvar    : B ∈ {10, 20} mm, T_s = 1.0 s, 128 ve 256 duvar bloğu; başlangıç koşulları ana deneydeki
+             aynı hücrelerle ortak (400 BK), öteki ayarlar aynı. 64 blok sonucu ana.txt'dedir.
 Her satır sonuc/<deney>.txt dosyasına yazılır: anahtar + kosucu2 çıktısı.
 """
 import math
@@ -43,6 +45,11 @@ def isler(deney):
                 for i, (y, yw, x, yy) in enumerate(bk(300, 2000 + int(B * 1e3))):
                     out.append(("B%g_e%g_mu%g_%d" % (B * 1e3, e, mu, i), dict(dt=DT, dampratio=DR[e], mu=mu),
                                 DT, 1.0, B, y, yw, x, yy))
+    elif deney == "duvar":
+        for B in (0.01, 0.02):
+            for nd in (128, 256):
+                for i, (y, yw, x, yy) in enumerate(bk(400, 1000 + int(B * 1e3) * 10 + 100)):
+                    out.append(("B%g_N%d_%d" % (B * 1e3, nd, i), dict(dt=DT, n_duvar=nd), DT, 1.0, B, y, yw, x, yy))
     return out
 
 
