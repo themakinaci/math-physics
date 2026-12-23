@@ -14,7 +14,7 @@ Rijit cisim benzetimi, MuJoCo 4.1.0 (C arayüzü), `sim/` klasöründe.
 
 - Zar: kenarı 16 mm, kenarları 1.5 mm yarıçapla yuvarlatılmış akrilik küp, m = 4.72 g; eylemsizlik tensörü küp simetrisi nedeniyle izotrop.
 - Bardak: iç yarıçapı 40 mm, 50 mm silindir ve yarım küre kubbe. Kinematik olarak sürülür: kaldırma 0.3 s, sallama T_s (yatayda 20 mm ve 4 Hz; düşeyde B genliği, 4 Hz; 10° eğim), bırakma 0.3 s.
-- Temas: yumuşak kısıt (zaman sabiti 1 ms), çarpma katsayısı e ve Coulomb sürtünmesi μ. e, benzetimdeki düşürme testiyle sönüm oranından ayarlandı (e = 0.29 / 0.50 / 0.80); betik `sim/kalibre2.py`, çıktısı `sim/sonuc/kalibre2.txt`. Bu ayar gerçek bir zarın ölçümüne dayanmaz.
+- Temas: yumuşak kısıt (zaman sabiti 1 ms), çarpma katsayısı e ve Coulomb sürtünmesi μ. e, benzetimdeki düşürme testiyle sönüm oranından ayarlandı (e = 0.29 / 0.50 / 0.80; tablolarda 0.29, "0.3" diye geçer); betik `sim/kalibre2.py`, çıktısı `sim/sonuc/kalibre2.txt`. Bu ayar gerçek bir zarın ölçümüne dayanmaz.
 - Adım: 0.015625 ms. Daha kaba adımların sallamaya yapay enerji kattığı ölçüldü; bu adım, yarısıyla istatistik olarak ayırt edilemiyor.
 - Taban değerler e = 0.5, μ = 0.3. B = 10 mm "orta", B = 20 mm "şiddetli" sallama olarak adlandırılır.
 
@@ -60,7 +60,7 @@ Yakınsama denetimi (T_s = 1 s, son üst yüzün başlangıçtakiyle aynı olma 
 | orta (10 mm) | 0.917 | 0.897 | 0.895 |
 | şiddetli (20 mm) | 0.170 | 0.170 | 0.158 |
 
-Farklar istatistik olarak ayırt edilemiyor; yaklaşık 6.5 puana kadar bir etki dışlanamıyor (SONUC.md, Bölüm 3b).
+Farklar istatistik olarak ayırt edilemiyor. Bu iki hücrede (e = 0.5, μ = 0.3) 64 → 256 için "aynı" oranında yaklaşık 6.5 puana, "yan" oranında yaklaşık 10 puana kadar bir etki dışlanamıyor. Duvarla birlikte kubbenin çevresel parça sayısı da artar; kubbedeki halka sayısı (8) ve zarın ağı sabittir (SONUC.md, Bölüm 3b).
 
 ### 3. Kopya testi: ayrışma sonrası sonuç bağımsız mı?
 
@@ -81,7 +81,7 @@ Bu modelde ve ölçülen düzende:
 3. Bir tahmincinin karşılaştırılacağı taban, bildiği bilgiye koşullu en büyük olasılıktır. Başlangıç yüzü tekdüze rastgele seçilip gizlenirse taban 1/6'dır; tek bir doğru tahmin (olasılığı %16.7) bu tabanı aşmanın kanıtı değildir. Örneğin kör bir düzenekte 10 denemede en az 5 isabetin şansla gelme olasılığı 0.0155'tir.
 4. Sallamanın son kesrine, bırakmaya ve durulmaya ait bilgiyi kullanan bir tahmincinin şanstan iyi olması bu sonuçlarla dışlanmaz: o pencerede sonuç zaten büyük ölçüde belirlenmiştir.
 
-Sınırlar: Sonuçlar yalnız benzetime aittir, gerçek bir zar ve bardakla deney yapılmadı. e ve μ ölçülmedi, aralık olarak tarandı; bardak hareketi tek düzlemde ve idealdir (iki öteleme, bir dönme); temas yumuşak (1 ms) ve zar çokyüzlü bir ağdır; 10⁻⁶'nın altındaki farklar için iddia kurulmaz; ses fiziği modellenmedi. Bütün sayılar, belirsizlikler, denetimler ve kapsam sınırları [SONUC.md](SONUC.md) içindedir.
+Sınırlar: Sonuçlar yalnız benzetime aittir, gerçek bir zar ve bardakla deney yapılmadı. e ve μ ölçülmedi, aralık olarak tarandı; bardak hareketi tek düzlemde ve idealdir (iki öteleme, bir dönme); temas yumuşaktır (1 ms), bu yüzden katı cisimde kaymanın duracağı çarpmalarda teğet hızın yaklaşık dörtte biri kalır (SONUC.md, Bölüm 3c); zar çokyüzlü bir ağdır; 10⁻⁶'nın altındaki farklar için iddia kurulmaz; ses fiziği modellenmedi. Bütün sayılar, belirsizlikler, denetimler ve kapsam sınırları [SONUC.md](SONUC.md) içindedir.
 
 ## Denetim
 

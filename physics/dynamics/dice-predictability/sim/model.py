@@ -40,16 +40,16 @@ def zar_kose_noktalari(n=5):
     return uniq
 
 
-def bardak_geomlari():
+def bardak_geomlari(n_duvar=N_DUVAR):
     g = []
     # taban: iç yüzü z = 0
     g.append('<geom name="taban" class="bardak" type="box" pos="0 0 %.6f" '
              'size="%.6f %.6f %.6f"/>' % (-KAL / 2, R + KAL, R + KAL, KAL / 2))
     # duvar: iç yüzü r = R, z ∈ [-KAL, HC + KAL] (tabana ve kubbeye biner)
-    hw = R * math.tan(math.pi / N_DUVAR) * ORT
+    hw = R * math.tan(math.pi / n_duvar) * ORT
     z0, z1 = -KAL, HC + KAL
-    for i in range(N_DUVAR):
-        f = 2 * math.pi * i / N_DUVAR
+    for i in range(n_duvar):
+        f = 2 * math.pi * i / n_duvar
         n = (math.cos(f), math.sin(f), 0.0)
         c = ((R + KAL / 2) * n[0], (R + KAL / 2) * n[1], (z0 + z1) / 2)
         t = (-math.sin(f), math.cos(f), 0.0)  # yerel x teğet, y düşey, z = n
@@ -61,7 +61,7 @@ def bardak_geomlari():
     for k in range(N_HALKA):
         el = (k + 0.5) * d_el
         el_alt = k * d_el
-        nk = max(6, round(N_DUVAR * math.cos(el)))
+        nk = max(6, round(n_duvar * math.cos(el)))
         hw_az = R * math.cos(el_alt) * math.tan(math.pi / nk) * ORT
         hw_el = R * math.tan(d_el / 2) * ORT
         for i in range(nk):
@@ -89,12 +89,10 @@ def kubbe_karo(ad, c, n, f, hw_az, hw_el):
             % (ad, *c, *ex, *ey, hw_az, hw_el, KAL / 2))
 
 
-def mjcf(dt=0.000125, timeconst=0.001, dampratio=0.25, mu=0.3, tol=1e-10, n_ag=5, n_duvar=64, iters=100, ccd=1e-6, ccdit=35):
-    global N_DUVAR
-    N_DUVAR = int(n_duvar)
+def mjcf(dt=0.000125, timeconst=0.001, dampratio=0.25, mu=0.3, tol=1e-10, n_ag=5, n_duvar=N_DUVAR, iters=100, ccd=1e-6, ccdit=35):
     pts = zar_kose_noktalari(int(n_ag))
     verts = " ".join("%.7f %.7f %.7f" % p for p in pts)
-    geoms = "\n      ".join(bardak_geomlari())
+    geoms = "\n      ".join(bardak_geomlari(int(n_duvar)))
     sol = 'solref="%.6g %.6g" solimp="0.99 0.99 0.0001 0.5 2"' % (timeconst, dampratio)
     return f"""<mujoco model="bardakta-zar">
   <compiler angle="radian" autolimits="true"/>

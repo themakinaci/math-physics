@@ -4,9 +4,18 @@ dampratio 0.075 dt 0.03125 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.818 0.816 0.793 0
 dampratio 0.075 dt 0.01562 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.805 0.804 0.808 0.799 | e kose kutle (0.7/1.4): 0.800 0.789 | en derin nufuz -0.132 mm
 dampratio 0.500 dt 0.03125 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.284 0.293 0.288 0.296 | e kose kutle (0.7/1.4): 0.282 0.283 | en derin nufuz -0.542 mm
 dampratio 0.500 dt 0.01562 ms | e yuz (0.3/0.7/1.4/2.0 m/s): 0.282 0.290 0.295 0.294 | e kose kutle (0.7/1.4): 0.289 0.290 | en derin nufuz -0.539 mm
-mu 0.2 (esik 11.3°): 0.3 s'de kayma  8°: 0.019 mm  14°: 28.138 mm
-mu 0.3 (esik 16.7°): 0.3 s'de kayma  14°: 0.031 mm  20°: 28.275 mm
-mu 0.5 (esik 26.6°): 0.3 s'de kayma  24°: 0.023 mm  30°: 27.573 mm
-egik carpma mu 0.2: v_t' benzetim 0.694 m/s, Coulomb (kayan, donmesiz) 0.700 m/s, e_n 0.520
-egik carpma mu 0.3: v_t' benzetim 0.541 m/s, Coulomb (kayan, donmesiz) 0.550 m/s, e_n 0.520
-egik carpma mu 0.5: v_t' benzetim 0.307 m/s, Coulomb (kayan, donmesiz) 0.250 m/s, e_n 0.512
+egik taban mu 0.2 (esik 11.3°), 8.3°: ivme 0.000 m/s2, kuram 0.000 m/s2, toplam kayma 0.03 mm (duvara 32 mm)
+egik taban mu 0.2 (esik 11.3°), 14.3°: ivme 0.524 m/s2, kuram 0.524 m/s2, toplam kayma 16.85 mm (duvara 32 mm)
+egik taban mu 0.3 (esik 16.7°), 13.7°: ivme 0.000 m/s2, kuram 0.000 m/s2, toplam kayma 0.04 mm (duvara 32 mm)
+egik taban mu 0.3 (esik 16.7°), 19.7°: ivme 0.536 m/s2, kuram 0.536 m/s2, toplam kayma 17.59 mm (duvara 32 mm)
+egik taban mu 0.5 (esik 26.6°), 23.6°: ivme 0.000 m/s2, kuram 0.000 m/s2, toplam kayma 0.07 mm (duvara 32 mm)
+egik taban mu 0.5 (esik 26.6°), 29.6°: ivme 0.631 m/s2, kuram 0.574 m/s2, toplam kayma 20.01 mm (duvara 32 mm)
+egik carpma v_t 0.3 m/s mu 0.2: e_n 0.498, v_t' benzetim 0.085 m/s, kati cisim 0.000 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 0.086 m/s
+egik carpma v_t 0.3 m/s mu 0.3: e_n 0.499, v_t' benzetim 0.080 m/s, kati cisim 0.000 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 0.080 m/s
+egik carpma v_t 0.3 m/s mu 0.5: e_n 0.499, v_t' benzetim 0.077 m/s, kati cisim 0.000 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 0.077 m/s
+egik carpma v_t 1.0 m/s mu 0.2: e_n 0.513, v_t' benzetim 0.695 m/s, kati cisim 0.697 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 0.696 m/s
+egik carpma v_t 1.0 m/s mu 0.3: e_n 0.512, v_t' benzetim 0.543 m/s, kati cisim 0.545 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 0.543 m/s
+egik carpma v_t 1.0 m/s mu 0.5: e_n 0.505, v_t' benzetim 0.307 m/s, kati cisim 0.246 m/s, omega_y -0.1 rad/s, alt yuzun kayma hizi 0.308 m/s
+egik carpma v_t 2.0 m/s mu 0.2: e_n 0.544, v_t' benzetim 1.689 m/s, kati cisim 1.691 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 1.689 m/s
+egik carpma v_t 2.0 m/s mu 0.3: e_n 0.561, v_t' benzetim 1.529 m/s, kati cisim 1.531 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 1.529 m/s
+egik carpma v_t 2.0 m/s mu 0.5: e_n 0.577, v_t' benzetim 1.207 m/s, kati cisim 1.210 m/s, omega_y -0.1 rad/s, alt yuzun kayma hizi 1.207 m/s

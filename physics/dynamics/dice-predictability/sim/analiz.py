@@ -49,6 +49,31 @@ def ozet(rs, ts=None):
     return s
 
 
+def sinif(r):
+    return "ayni" if r["y"] == r["y0"] else "karsi" if r["y"] == KARSI[r["y0"]] else "yan"
+
+
+def eslesmis(x, y):
+    """Ortak BK'lerde y - x oran farkı, %95 GA (normal yaklaşım), uyumsuz çiftler ve tam McNemar p."""
+    x, y = np.array(x), np.array(y); n = len(x)
+    b10 = int((x & ~y).sum()); b01 = int((~x & y).sum())
+    fark = (b01 - b10) / n
+    sh = math.sqrt(b10 + b01 - (b01 - b10) ** 2 / n) / n
+    return (fark, fark - 1.96 * sh, fark + 1.96 * sh, b10, b01,
+            stats.binomtest(b10, b10 + b01).pvalue if b10 + b01 else 1.0)
+
+
+def stuart_maxwell(x, y, duzeyler):
+    """Eşleştirilmiş kategorik veride marjinal homojenlik testi (iki örneklem aynı BK'leri paylaşır)."""
+    dz = list(duzeyler); T = np.zeros((len(dz), len(dz)))
+    for u, v in zip(x, y):
+        T[dz.index(u), dz.index(v)] += 1
+    d = (T.sum(1) - T.sum(0))[:-1]
+    V = (np.diag(T.sum(1) + T.sum(0)) - T - T.T)[:-1, :-1]
+    q = float(d @ np.linalg.solve(V, d))
+    return len(dz) - 1, q, stats.chi2.sf(q, len(dz) - 1)
+
+
 if __name__ == "__main__":
     g = oku(sys.argv[1])
     def sira(x):
@@ -73,11 +98,10 @@ if __name__ == "__main__":
                 ortak = [k for k in a if k in b and a[k]["y"] > 0 and b[k]["y"] > 0]
                 if any(a[k]["y0"] != b[k]["y0"] for k in ortak):
                     raise SystemExit("baslangic kosullari eslesmiyor")
-                x = np.array([a[k]["y"] == a[k]["y0"] for k in ortak]); y = np.array([b[k]["y"] == b[k]["y0"] for k in ortak])
-                b10 = int((x & ~y).sum()); b01 = int((~x & y).sum()); n = len(ortak)
-                fark = (b01 - b10) / n
-                sh = math.sqrt(b10 + b01 - (b01 - b10) ** 2 / n) / n
-                yz = [np.bincount([r["y"] for r in hucre[m] if r["y"] > 0], minlength=7)[1:] for m in (n1, n2)]
-                print("%s %d -> %d blok | %d cift, ayni farki %+.3f [%+.3f, %+.3f], McNemar %d / %d p = %.3f | 6 yuz ki-kare p = %.3f"
-                      % (B, n1, n2, n, fark, fark - 1.96 * sh, fark + 1.96 * sh, b10, b01,
-                         stats.binomtest(b10, b10 + b01).pvalue if b10 + b01 else 1, stats.chi2_contingency(yz).pvalue))
+                s1 = [sinif(a[k]) for k in ortak]; s2 = [sinif(b[k]) for k in ortak]
+                print("%s %d -> %d blok, %d ortak cift" % (B, n1, n2, len(ortak)))
+                for ad in ("ayni", "karsi", "yan"):
+                    print("   %-5s farki %+.3f [%+.3f, %+.3f], McNemar %d / %d p = %.3f"
+                          % (ad, *eslesmis([u == ad for u in s1], [u == ad for u in s2])))
+                print("   Stuart-Maxwell: 6 yuz ki-kare(%d) = %.2f p = %.3f"
+                      % stuart_maxwell([a[k]["y"] for k in ortak], [b[k]["y"] for k in ortak], range(1, 7)))

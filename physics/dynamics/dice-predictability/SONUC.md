@@ -54,7 +54,7 @@ Eşleştirilmiş McNemar (yüz değiştirme; BK numarasıyla eşleştirilmiş, g
 - Videodaki bardağın e, μ ve hareketi bilinmediği için videonun hangi rejimde olduğu söylenemez.
 
 ## 3b. Duvar parçası denetimi (24.12.2026; T_s = 1.0 s, e = 0.5, μ = 0.3)
-Bardağın silindir duvarı düz bloklardan oluşur; kubbedeki enlem halkalarının parça sayısı da duvarla birlikte artar (halka sayısı 8'de sabit). Blok sayısı 64'ten 128 ve 256'ya çıkarıldı, öteki ayarlar ve 400 başlangıç koşulu asıl koşuyla aynı tutuldu.
+Bardağın silindir duvarı düz bloklardan oluşur; kubbedeki enlem halkalarının parça sayısı da duvarla birlikte artar. Kubbedeki halka sayısı (8) ve zarın ağı sabittir, yani bütün geometrinin değil yalnız bardağın çevresel çözünürlüğünün denetimidir. Blok sayısı 64'ten 128 ve 256'ya çıkarıldı, öteki ayarlar ve 400 başlangıç koşulu asıl koşuyla aynı tutuldu.
 
 | B | blok | aynı | karşı | yan | olay/s |
 |---|---|---|---|---|---|
@@ -65,7 +65,26 @@ Bardağın silindir duvarı düz bloklardan oluşur; kubbedeki enlem halkaların
 | 20 mm | 128 | 0.170 [0.137, 0.210] | 0.185 | 0.644 | 20.3 |
 | 20 mm | 256 | 0.158 [0.125, 0.197] | 0.148 | 0.694 | 20.1 |
 
-64 ile 256 blok arasında, BK numarasıyla eşleştirilmiş "aynı" farkı ve %95 GA'sı: B = 10 mm'de −0.022 [−0.059, +0.014] (McNemar 33 / 24, p = 0.29), B = 20 mm'de −0.015 [−0.065, +0.035] (55 / 49, p = 0.62). Altı yüzün dağılımı da ayırt edilemiyor (ki-kare p = 0.94 ve 0.48). Blok sayısının etkisi görülmedi; bu eşdeğerlik kanıtı değildir, yaklaşık 6.5 puana kadar bir etki dışlanamıyor. 1 600 koşuda kaçan yok, belirsiz 2, 3 s içinde durmayan 1 (B = 20 mm, 128 blok). Özet: `python analiz.py duvar`.
+64 → 256 blok farkı, BK numarasıyla eşleştirilmiş (B = 10 mm'de 400, B = 20 mm'de 398 ortak geçerli çift; fark ve %95 GA, McNemar p):
+
+| B | aynı | karşı | yan |
+|---|---|---|---|
+| 10 mm | −0.022 [−0.059, +0.014], p = 0.29 | −0.005 [−0.019, +0.009], p = 0.73 | +0.028 [−0.007, +0.062], p = 0.16 |
+| 20 mm | −0.015 [−0.065, +0.035], p = 0.62 | −0.020 [−0.072, +0.032], p = 0.51 | +0.035 [−0.031, +0.102], p = 0.34 |
+
+Altı yüzün dağılımı da ayırt edilemiyor (eşleştirilmiş veri için Stuart–Maxwell marjinal homojenlik testi: p = 0.24 ve 0.51). Blok sayısının etkisi görülmedi; bu eşdeğerlik kanıtı değildir. Yalnız bu iki hücrede (T_s = 1 s, e = 0.5, μ = 0.3) ve 64 → 256 için, "aynı" oranında yaklaşık 6.5 puana, "yan" oranında yaklaşık 10 puana kadar bir etki dışlanamıyor. En büyük ara fark 128 → 256'da, B = 20 mm "yan" oranında: +0.053 [−0.010, +0.115].
+
+1 600 koşuda kaçan yok. İki koşu belirsiz (yaslanmış) bitti ve paydadan çıkarıldı; bunlardan biri (B = 20 mm, 128 blok) aynı zamanda 3 s içinde durmayan tek koşudur. Çarpma sayımı temas eden bloğun kimliğini kullandığı için blok sayısına bağlı olabilir; ölü süreler nedeniyle olay/s pratikte değişmedi. Özet: `python analiz.py duvar`.
+
+## 3c. Temas modelinin denetimi (24.12.2026; `kalibre2.py`, dt = 0.015625 ms)
+Karşılaştırma kuramladır, gerçek bir zarın ölçümüyle değil.
+
+- **e:** Sönüm oranı 0.5 / 0.25 / 0.075 için e = 0.29 / 0.50 / 0.80 (0.3–2.0 m/s, düz yüz ve köşe, sapma en çok 0.011). Tablolarda "e = 0.3" diye geçen ayar 0.29'dur.
+- **μ:** Eğik tabanda eşiğin 3° altında zar durur, 3° üstünde kayar. Kayma ivmesi μ = 0.2 / 0.3 / 0.5 için 0.524 / 0.536 / 0.631 m/s², kuram g(sin θ − μ cos θ) = 0.524 / 0.536 / 0.574 m/s². μ = 0.5'teki fark, sürtünme kuvvetinin %1.3'üdür.
+- **Eğik çarpma (v_n = 1 m/s, düz yüz, e = 0.5):** Çarpma boyunca kayan durumlarda teğet hız katı cisim öngörüsüyle 0.003 m/s içinde uyumludur. Katı cisimde kaymanın durması gereken durumlarda (v_t = 0.3 m/s) ise yumuşak temas kaymayı bir anda durdurmaz: teğet hızın %26–28'i kalır. Bunların arasındaki μ = 0.5, v_t = 1 m/s durumunda sonuç 0.307 m/s, öngörü 0.246 m/s'dir. Zar bu çarpmalarda dönmez (|ω_y| ≤ 0.1 rad/s); sapma, sürtünmenin çarpma ortasında μN'nin altına inmesinden gelir.
+- **Kayma hızının e'ye etkisi:** v_t = 2 m/s'de e_n 0.54–0.58'e çıkar (ayar değeri 0.50).
+
+Son iki madde modelin sınırıdır: temas sırasında yapışma tam değildir ve e, teğet hızdan bütünüyle bağımsız değildir. Karışma hızı e ve μ'ye duyarlı olduğundan (Bölüm 3), karışma sayıları bu ölçüde modele bağlıdır.
 
 ## 4. Ayrışma (e = 0.5, μ = 0.3; T_s = 2.5 s; 30 BK; uçuşta bozma, t ≈ 0.5 s; 64 duvar bloklu model)
 Bozma düzlem içi: yatayda rastgele yönde δ₀·L/√2 öteleme ve düşey eksen etrafında δ₀/√2 dönme (L = a/2 = 8 mm), zarın t ≈ 0.5 s'den sonraki ilk temassız anında; dönmeden sonra açısal hız dünya çerçevesinde korunur. Uzaklık d = √((Δx/L)² + Δφ² + (Δv/V)² + (Δω/Ω)²), V = 0.5 m/s, Ω = V/L; Δφ göreli dönme açısı (2·atan2 ile), Δω dünya çerçevesinde. d(0) = δ₀ (δ₀ = 1e-6 için 5.7 nm öteleme ve 0.71 μrad dönme). Ölçülen eşik d > 0.1.
@@ -114,6 +133,13 @@ Son kodun bağımsız denetiminde bulunan ve düzeltilen hatalar; Bölüm 4 ve 4
 - ana.py: model dosyası her seferinde model.py ile karşılaştırılıyor, koşucu hata kodu ve eksik çıktı denetleniyor, yarım satırlar tamamlanmış sayılmıyor. Ham dosyalarda tekrar veya eksik satır olmadığı denetlendi.
 - Uçuşta bozma tetikleyicisi bir önceki adımın temas listesine bakıyor (15.6 μs gecikme); ihmal edildi.
 - İkinci kod denetimi (18.12): yukarıdaki düzeltmelerin hepsi doğru bulundu. Kalan sağlamlık eksikleri giderildi: ana.py'de model denetimi yalnız ilgili grubun bitmiş işlerine bakıyor; analiz.py eksik satırları atlıyor; kopru2.py model dosyasını model.py ile karşılaştırıyor, koşucu hata kodunu denetliyor, "hepsi aynı" sayımı 10 kopyanın hepsini istiyor (t = 1.1 s'de katı tanımla yeniden sayıldı: 7 / 30, değişmedi); ucus.py kaçan koşuları ve hata kodunu denetliyor, kullanılmayan büyüme hızı önyüklemesi kaldırıldı. Pilot betiği (pilot2.py) rapordan çıkarıldı; raporda kullanılan yardımcılar ortak.py'ye taşındı.
+
+## Ek denetim düzeltmeleri (24.12)
+Bölüm 3b ve temas denetimi, ikinci bir modelle (Gemini) denetlendi. Benzetim sonuçları değişmedi; analiz ve sınama kusurları giderildi.
+- Altı yüz karşılaştırmasında bağımsız örneklem ki-karesi yerine eşleştirilmiş Stuart–Maxwell testi; "karşı" ve "yan" için de eşleştirilmiş aralık.
+- Eğik taban sınamasında zar bardak duvarına çarpıyordu; ölçüm penceresi kısaltıldı ve ivme kuramla karşılaştırıldı.
+- Eğik taban ve eğik çarpma, asıl koşunun zaman adımıyla ve ölçülen e ile koşuluyor.
+- model.py'de blok sayısı genel değişken yerine parametre; üretilen model dosyası değişmedi.
 
 ## Sonuç (iddia sınırı)
 Bütün maddeler bu modelle (ölçülmemiş e, μ ve bardak hareketi, yumuşak temas, çokyüzlü zar ağı) ve δ₀ ≥ 1e-6 için geçerlidir. Bölüm 1–3'teki koşu sayısı 7 800'dür; Bölüm 3b'deki 1 600 koşu ile Bölüm 4–4c'deki ayrışma ve kopya koşuları buna dahil değildir.
