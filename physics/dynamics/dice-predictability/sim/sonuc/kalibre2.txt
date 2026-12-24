@@ -10,6 +10,10 @@ egik taban mu 0.3 (esik 16.7°), 13.7°: ivme 0.000 m/s2, kuram 0.000 m/s2, topl
 egik taban mu 0.3 (esik 16.7°), 19.7°: ivme 0.536 m/s2, kuram 0.536 m/s2, toplam kayma 17.59 mm (duvara 32 mm)
 egik taban mu 0.5 (esik 26.6°), 23.6°: ivme 0.000 m/s2, kuram 0.000 m/s2, toplam kayma 0.07 mm (duvara 32 mm)
 egik taban mu 0.5 (esik 26.6°), 29.6°: ivme 0.631 m/s2, kuram 0.574 m/s2, toplam kayma 20.01 mm (duvara 32 mm)
+egik taban mu 0.5, eliptik koni (temel): ivme 0.631 m/s2, temassiz adim orani 0.82
+egik taban mu 0.5, eliptik koni, 1000 iterasyon: ivme 0.631 m/s2, temassiz adim orani 0.82
+egik taban mu 0.5, eliptik koni, dt/2: ivme 0.621 m/s2, temassiz adim orani 0.82
+egik taban mu 0.5, piramit koni: ivme 0.575 m/s2, temassiz adim orani 0.82
 egik carpma v_t 0.3 m/s mu 0.2: e_n 0.498, v_t' benzetim 0.085 m/s, kati cisim 0.000 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 0.086 m/s
 egik carpma v_t 0.3 m/s mu 0.3: e_n 0.499, v_t' benzetim 0.080 m/s, kati cisim 0.000 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 0.080 m/s
 egik carpma v_t 0.3 m/s mu 0.5: e_n 0.499, v_t' benzetim 0.077 m/s, kati cisim 0.000 m/s, omega_y 0.0 rad/s, alt yuzun kayma hizi 0.077 m/s

@@ -70,21 +70,22 @@ Bardağın silindir duvarı düz bloklardan oluşur; kubbedeki enlem halkaların
 | B | aynı | karşı | yan |
 |---|---|---|---|
 | 10 mm | −0.022 [−0.059, +0.014], p = 0.29 | −0.005 [−0.019, +0.009], p = 0.73 | +0.028 [−0.007, +0.062], p = 0.16 |
-| 20 mm | −0.015 [−0.065, +0.035], p = 0.62 | −0.020 [−0.072, +0.032], p = 0.51 | +0.035 [−0.031, +0.102], p = 0.34 |
+| 20 mm | −0.015 [−0.065, +0.035], p = 0.62 | −0.020 [−0.072, +0.032], p = 0.50 | +0.035 [−0.031, +0.102], p = 0.34 |
 
-Altı yüzün dağılımı da ayırt edilemiyor (eşleştirilmiş veri için Stuart–Maxwell marjinal homojenlik testi: p = 0.24 ve 0.51). Blok sayısının etkisi görülmedi; bu eşdeğerlik kanıtı değildir. Yalnız bu iki hücrede (T_s = 1 s, e = 0.5, μ = 0.3) ve 64 → 256 için, "aynı" oranında yaklaşık 6.5, "karşı" oranında 7, "yan" oranında 10 puana kadar bir etki dışlanamıyor. En büyük ara fark 128 → 256'da, B = 20 mm "yan" oranında: +0.053 [−0.010, +0.115].
+Altı yüzün dağılımı da ayırt edilemiyor (eşleştirilmiş veri için Stuart–Maxwell marjinal homojenlik testi: p = 0.24 ve 0.50). Blok sayısının etkisi görülmedi; bu eşdeğerlik kanıtı değildir. Yalnız bu iki hücrede (T_s = 1 s, e = 0.5, μ = 0.3) ve 64 → 256 için, "aynı" oranında yaklaşık 6.5, "karşı" oranında 7, "yan" oranında 10 puana kadar bir etki dışlanamıyor. En büyük ara fark 128 → 256'da, B = 20 mm "yan" oranında: +0.053 [−0.010, +0.115].
 
-1 600 koşuda kaçan yok. İki koşu belirsiz (yaslanmış) bitti ve paydadan çıkarıldı; bunlardan biri (B = 20 mm, 128 blok) aynı zamanda 3 s içinde durmayan tek koşudur. Çarpma sayımı temas eden bloğun kimliğini kullandığı için blok sayısına bağlı olabilir; ölü süreler nedeniyle olay/s pratikte değişmedi. Özet: `python analiz.py duvar`.
+128 ve 256 bloklu 1 600 yeni koşuda kaçan yok. İki koşu belirsiz (yaslanmış) bitti ve paydadan çıkarıldı (64 bloklu B = 20 mm hücresinde de asıl koşudan gelen bir belirsiz koşu vardır); yeni koşulardan biri (B = 20 mm, 128 blok) aynı zamanda 3 s içinde durmayan tek koşudur. Çarpma sayımı temas eden bloğun kimliğini kullandığı için blok sayısına bağlı olabilir; ölü süreler nedeniyle olay/s pratikte değişmedi. Özet: `python analiz.py duvar`.
 
 ## 3c. Temas modelinin denetimi (24.12.2026; `kalibre2.py`, dt = 0.015625 ms)
 Karşılaştırma kuramladır, gerçek bir zarın ölçümüyle değil.
 
 - **e:** Sönüm oranı 0.5 / 0.25 / 0.075 için e = 0.29 / 0.50 / 0.80 (0.3–2.0 m/s, düz yüz ve köşe, sapma en çok 0.011). Tablolarda "e = 0.3" diye geçen ayar 0.29'dur.
-- **μ:** Eğik tabanda eşiğin 3° altında zar durur, 3° üstünde kayar. Kayma ivmesi μ = 0.2 / 0.3 / 0.5 için 0.524 / 0.536 / 0.631 m/s², kuram g(sin θ − μ cos θ) = 0.524 / 0.536 / 0.574 m/s². μ = 0.5'teki fark, sürtünme kuvvetinin %1.3'üdür ve eliptik sürtünme konisinin çözümünden gelir: piramit koniyle ivme 0.575 m/s² olur.
-- **Eğik çarpma (v_n = 1 m/s, düz yüz, e = 0.5):** Çarpma boyunca kayan durumlarda teğet hız katı cisim öngörüsüyle 0.003 m/s içinde uyumludur. Katı cisimde kaymanın durması gereken durumlarda (v_t = 0.3 m/s) ise yumuşak temas kaymayı bir anda durdurmaz: teğet hızın %26–28'i kalır. Kalan oran yaklaşık e²'dir: e = 0.29 / 0.50 / 0.80 için küçük teğet hızda %9 / %25 / %64 ölçüldü. Temasın zaman sabitine bağlı değildir (0.5, 1 ve 2 ms'de aynı); normal ve teğet kısıtların aynı sönümü kullanmasından gelir. Bu iki durumun arasındaki μ = 0.5, v_t = 1 m/s durumunda sonuç 0.307 m/s, öngörü 0.246 m/s'dir. Zar bu çarpmalarda dönmez (|ω_y| ≤ 0.1 rad/s); sapma, sürtünmenin çarpma ortasında μN'nin altına inmesinden gelir.
+- **μ:** Eğik tabanda eşiğin 3° altında zar durur, 3° üstünde kayar. Kayma ivmesi μ = 0.2 / 0.3 / 0.5 için 0.524 / 0.536 / 0.631 m/s², kuram g(sin θ − μ cos θ) = 0.524 / 0.536 / 0.574 m/s². μ = 0.5'teki fark sürtünme kuvvetinin %1.3'üdür. Çözücü iterasyonu 1000'e çıkınca değişmez, adım yarıya inince ivme 0.621, piramit sürtünme konisiyle 0.575 m/s² olur; yani fark kullanılan koni türüne ve daha az ölçüde zaman adımına bağlıdır. Zar bu dört durumda da adımların %82'sinde temassızdır (mikro sıçrama), bu yüzden sıçrama tek başına farkı açıklamaz. Kesin neden ayrıştırılmadı.
+- **Eğik çarpma (v_n = 1 m/s, düz yüz):** e = 0.5'te çarpma boyunca kayan durumlarda teğet hız katı cisim öngörüsüyle 0.003 m/s içinde uyumludur. Katı cisimde kaymanın durması gereken durumlarda (v_t = 0.3 m/s) ise yumuşak temas kaymayı bir anda durdurmaz: teğet hızın %26–28'i kalır. Bu iki durumun arasındaki μ = 0.5, v_t = 1 m/s durumunda sonuç 0.307 m/s, öngörü 0.246 m/s'dir. Zar bu çarpmalarda dönmez (|ω_y| ≤ 0.1 rad/s); sapma, sürtünmenin çarpma ortasında μN'nin altına inmesinden gelir.
+- **Kalan kayma:** Düz yüzle çarpmada ve küçük teğet hızda (v_t = 0.1 m/s, μ = 0.5) kalan oran yaklaşık e²'dir: e = 0.29 / 0.50 / 0.80 için %9 / %25 / %64. Zaman sabiti 0.5–2 ms arasında değişince en çok 0.008 oynar. Nedeni, normal ve teğet kısıtların aynı sönüm katsayısını kullanması ve teğet kısıtta konum terimi olmamasıdır. Teğet hız büyüdükçe ya da μ küçüldükçe oran biraz yükselir. Köşe ve kenar çarpmaları için ölçülmedi.
 - **Kayma hızının e'ye etkisi:** v_t = 2 m/s'de e_n 0.54–0.58'e çıkar (ayar değeri 0.50).
 
-Son iki madde modelin sınırıdır: temas sırasında yapışma tam değildir ve e, teğet hızdan bütünüyle bağımsız değildir. Karışma hızı e ve μ'ye duyarlı olduğundan (Bölüm 3), karışma sayıları bu ölçüde modele bağlıdır.
+Son üç madde modelin sınırlarını gösterir: temas sırasında yapışma tam değildir ve e, teğet hızdan bütünüyle bağımsız değildir. Karışma hızı e ve μ'ye duyarlı olduğundan (Bölüm 3), karışma sayıları bu ölçüde modele bağlıdır.
 
 ## 4. Ayrışma (e = 0.5, μ = 0.3; T_s = 2.5 s; 30 BK; uçuşta bozma, t ≈ 0.5 s; 64 duvar bloklu model)
 Bozma düzlem içi: yatayda rastgele yönde δ₀·L/√2 öteleme ve düşey eksen etrafında δ₀/√2 dönme (L = a/2 = 8 mm), zarın t ≈ 0.5 s'den sonraki ilk temassız anında; dönmeden sonra açısal hız dünya çerçevesinde korunur. Uzaklık d = √((Δx/L)² + Δφ² + (Δv/V)² + (Δω/Ω)²), V = 0.5 m/s, Ω = V/L; Δφ göreli dönme açısı (2·atan2 ile), Δω dünya çerçevesinde. d(0) = δ₀ (δ₀ = 1e-6 için 5.7 nm öteleme ve 0.71 μrad dönme). Ölçülen eşik d > 0.1.
@@ -140,7 +141,8 @@ Bölüm 3b ve temas denetimi, ikinci bir modelle (Gemini) denetlendi. Benzetim s
 - Eğik taban sınamasında zar bardak duvarına çarpıyordu; ölçüm penceresi kısaltıldı ve ivme kuramla karşılaştırıldı.
 - Eğik taban ve eğik çarpma, asıl koşunun zaman adımıyla ve ölçülen e ile koşuluyor.
 - model.py'de blok sayısı genel değişken yerine parametre; üretilen model dosyası değişmedi.
-- İkinci turda, kalan kaymanın e² ile gittiği ve zaman sabitine bağlı olmadığı bulundu; Bölüm 3c ve README buna göre düzeltildi. Bölüm 3b'deki tablo ve uyumsuz çiftler, ham dosyalardan analiz.py kullanılmadan yeniden sayıldı; aynı çıktı.
+- İkinci turda, kalan kaymanın e² ile gittiği ve zaman sabitine bağlı olmadığı bulundu; Bölüm 3c ve README buna göre düzeltildi.
+- Üçüncü turda Gemini, Bölüm 3b'nin oranlarını, aralıklarını ve testlerini ham veriden kendi koduyla yeniden hesapladı. Yalnız iki p değeri farklıydı (0.505'in yeniden yuvarlanmasıyla 0.51 yazılmıştı, doğrusu 0.50); düzeltildi. Eğik tabandaki fark için kurulan kesin neden iddiası daraltıldı, ek ölçümler kalibre2.py'ye girdi.
 
 ## Sonuç (iddia sınırı)
 Bütün maddeler bu modelle (ölçülmemiş e, μ ve bardak hareketi, yumuşak temas, çokyüzlü zar ağı) ve δ₀ ≥ 1e-6 için geçerlidir. Bölüm 1–3'teki koşu sayısı 7 800'dür; Bölüm 3b'deki 1 600 koşu ile Bölüm 4–4c'deki ayrışma ve kopya koşuları buna dahil değildir.

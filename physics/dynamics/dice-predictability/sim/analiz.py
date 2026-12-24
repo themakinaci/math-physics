@@ -70,7 +70,7 @@ def stuart_maxwell(x, y, duzeyler):
         T[dz.index(u), dz.index(v)] += 1
     d = T.sum(1) - T.sum(0)
     V = np.diag(T.sum(1) + T.sum(0)) - T - T.T
-    sd = int(np.linalg.matrix_rank(V))      # genelde düzey sayısı - 1; uyumsuz çifti olmayan düzey varsa daha az
+    sd = int(np.linalg.matrix_rank(V))      # düzey sayısı - uyumsuz çift grafındaki bağlı bileşen sayısı
     q = float(d @ np.linalg.pinv(V) @ d)
     return sd, q, stats.chi2.sf(q, sd) if sd else 1.0
 

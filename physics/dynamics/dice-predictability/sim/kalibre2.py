@@ -63,7 +63,7 @@ def carpma(m, d, vn, vt=0.0, kose=False, egim=0.0):
 
 
 def egik_duzlem(m, d, egim):
-    """Eğik tabanda T1–T2 penceresindeki ortalama ivme (m/s²) ve zarın toplam kayması (mm)."""
+    """Eğik tabanda T1–T2 penceresindeki ortalama ivme (m/s²), zarın toplam kayması (mm), temassız adım oranı."""
     mujoco.mj_resetData(m, d)
     hj, j = m.joint("by"), m.joint("zar"); q0, v0 = j.qposadr[0], j.dofadr[0]
     # zar eğik tabanda yüzü üstüne, taban çerçevesinde oturtulur;
@@ -72,13 +72,14 @@ def egik_duzlem(m, d, egim):
     lz = A / 2 + 2e-5 - model.PIVOT_Z
     d.qpos[q0:q0 + 3] = [s * lz, 0, c * lz + model.PIVOT_Z]
     d.qpos[q0 + 3:q0 + 7] = [math.cos(egim / 2), 0, math.sin(egim / 2), 0]
-    x0 = d.qpos[q0:q0 + 3].copy(); t, v = [], []
+    x0 = d.qpos[q0:q0 + 3].copy(); t, v, bos = [], [], 0
     while d.time < T2:
         d.qpos[hj.qposadr[0]] = egim; d.qvel[hj.dofadr[0]] = 0
         mujoco.mj_step(m, d)
         if d.time >= T1:
             t.append(d.time); v.append(d.qvel[v0] * c - d.qvel[v0 + 2] * s)   # yamaç aşağı hız
-    return np.polyfit(t, v, 1)[0], np.linalg.norm(d.qpos[q0:q0 + 3] - x0) * 1e3
+            bos += all(k.dist >= 0 for k in d.contact[:d.ncon])
+    return np.polyfit(t, v, 1)[0], np.linalg.norm(d.qpos[q0:q0 + 3] - x0) * 1e3, bos / len(t)
 
 
 def main():
@@ -96,9 +97,17 @@ def main():
         for ek in (-3, 3):
             a = math.radians(esik + ek)
             kuram = max(0.0, G * (math.sin(a) - mu * math.cos(a)))
-            ivme, yol = egik_duzlem(m, d, a)
+            ivme, yol, _ = egik_duzlem(m, d, a)
             print("egik taban mu %.1f (esik %.1f°), %.1f°: ivme %.3f m/s2, kuram %.3f m/s2, toplam kayma %.2f mm (duvara 32 mm)"
                   % (mu, esik, esik + ek, round(ivme, 3) + 0.0, kuram, yol))
+    a = math.atan(0.5) + math.radians(3)
+    for ad, dt, koni, it in (("eliptik koni (temel)", DT, mujoco.mjtCone.mjCONE_ELLIPTIC, 100),
+                             ("eliptik koni, 1000 iterasyon", DT, mujoco.mjtCone.mjCONE_ELLIPTIC, 1000),
+                             ("eliptik koni, dt/2", DT / 2, mujoco.mjtCone.mjCONE_ELLIPTIC, 100),
+                             ("piramit koni", DT, mujoco.mjtCone.mjCONE_PYRAMIDAL, 100)):
+        m, d = kur(dt, 0.25, 0.5); m.opt.cone = koni; m.opt.iterations = it
+        ivme, _, bos = egik_duzlem(m, d, a)
+        print("egik taban mu 0.5, %s: ivme %.3f m/s2, temassiz adim orani %.2f" % (ad, ivme, bos))
     for vt in (0.3, 1.0, 2.0):
         for mu in (0.2, 0.3, 0.5):
             m, d = kur(DT, 0.25, mu)
