@@ -137,6 +137,11 @@ def details():
         s = np.sort(poles(*linear()[2:], life).real)
         print(f"Lambda = {life:g} s: tepe {n1.max():.4f} (t = {t1[n1.argmax()]:.3f} s), yerel en kucuk {n2.min():.4f}"
               f" (t = {t2[n2.argmin()]:.1f} s), s1 = {s[0]:.1f}")
+    sol = run(RHO0, 60)
+    print("t (s)   n        oncul denk gucu  T (C)    rho")
+    for t in (0, 0.08, 0.1, 1, 6, 30, 60):
+        n, c, T = sol(t)
+        print(f"{t:<7g} {n:<8.4f} {c:<16.4f} {T - C:<8.1f} {RHO0 - ALPHA * (T - T0):.6f}")
     _, _, tau, a0 = linear()
     t = np.linspace(0, 60, 600001)
     print("a/beta   1/|s3| (s)  agirlik  %5'e varis (s)  %2'ye varis (s)")

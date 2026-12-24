@@ -294,7 +294,7 @@ n, 20 kW/m'ye oranlanmıştır. Sayısal çözüm öncülleri, ısı kaybını v
 - 9.3: salınım koşulu, 20000 rastgele (θ, u) noktasında ikinci derece denklemin kökleriyle.
 - 9.5: dört darbenin formülü ve sayısal çözümü.
 
-Metindeki öteki sayılar da (T(q′) tablosu, Λ = 2×10⁻⁵ s değerleri, 9.2–9.5 ve Bölüm 10) aynı çalıştırmada yazdırılır.
+Metindeki öteki sayılar da (T(q′) tablosu, Bölüm 7'nin zaman tablosu, Λ = 2×10⁻⁵ s değerleri, 9.2–9.5 ve Bölüm 10) aynı çalıştırmada yazdırılır.
 
 Doğrusal olmayan denklemler örtük Runge–Kutta (Radau) ile çözülür, bağıl tolerans 10⁻⁹. Bölüm 8'in karşılaştırması `rings.py` içindedir.
 
