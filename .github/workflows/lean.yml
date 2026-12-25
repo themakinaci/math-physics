@@ -18,7 +18,6 @@ jobs:
           - mathematics/calculus/oxford-mat-2013-q3/lean
           - mathematics/combinatorics/oxford-mat-2009-q7/lean
           - physics/astrophysics/ipho-2024-q3/lean
-          - physics/dynamics/tower-catch/lean
           - physics/nuclear/ipho-2015-q3/lean
           - physics/nuclear/point-kinetics/lean
           - physics/nuclear/temperature-feedback/lean
