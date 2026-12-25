@@ -1,4 +1,4 @@
-"""Sıcaklık geri beslemesi: reaktör gücünü kendisi nasıl sınırlar?
+"""Sıcaklık geri beslemesi: Doppler etkisi, denge ve kararlılık
 
 Nokta kinetiği, yakıt sıcaklığı ve Doppler geri beslemesi; denge, kararlılık,
 salınım koşulu ve Nordheim–Fuchs darbesinin denetimi; görseller.
@@ -257,7 +257,7 @@ def figure_feedback():
     bx.plot(t, on[2] - C, color=st.INK, lw=1.9)
     bx.text(TB, 724.2, "denge: 728.9 °C (+33.3 K)", color=st.INK, fontsize=fs, ha="right", va="top")
     col = st.Column(fig)
-    col.title("Sıcaklık geri beslemesi", "Reaktör gücünü kendisi nasıl sınırlar?")
+    col.title("Sıcaklık geri beslemesi", "Doppler etkisi, denge ve kararlılık")
     col.step(1, "Soru", ["20 kW/m'de kritik reaktöre ρ₀ = 0.001 verilirse güç", "nerede durur?"])
     col.step(2, "Geri besleme", ["Isınan yakıtta U-238 daha çok nötron yutar (Doppler):"],
              [r"$\rho=\rho_0-\alpha\,(T-T_0)$"])

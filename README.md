@@ -23,8 +23,8 @@ Deponun ana konusu: Bir sistem nasıl hareket eder, küçük bir bozma ne zaman 
 |---|---|---|
 | Reaktör fiziği | [Nükleer reaktör tasarımı (IPhO 2015, Teori 3)](physics/nuclear/ipho-2015-q3) | Python, Lean |
 | Reaktör dinamiği | [Nokta reaktör kinetiği: gecikmiş nötronlar ve kararlılık](physics/nuclear/point-kinetics) | Python, Lean |
-| Reaktör dinamiği | [Sıcaklık geri beslemesi: reaktör gücünü kendisi nasıl sınırlar?](physics/nuclear/temperature-feedback) | Python, Lean |
-| Rijit cisim dinamiği | [Bardakta zar: sonuç ne kadar önceden hesaplanabilir?](physics/dynamics/dice-predictability) | Python, C (MuJoCo) |
+| Reaktör dinamiği | [Sıcaklık geri beslemesi: Doppler etkisi, denge ve kararlılık](physics/nuclear/temperature-feedback) | Python, Lean |
+| Rijit cisim dinamiği | [Bardakta zar: rijit cisim dinamiği ve öngörülebilirlik sınırı](physics/dynamics/dice-predictability) | Python, C (MuJoCo) |
 | Roket dinamiği | [Starship üst kademesinin kule kollarıyla yakalanması: iniş dinamiği ve kol yükü](physics/dynamics/tower-catch) | Python, Lean |
 | Yörünge dinamiği, yıldız kararlılığı | [Kara dul pulsarı (IPhO 2024, Teori 3)](physics/astrophysics/ipho-2024-q3) | Python, Lean |
 

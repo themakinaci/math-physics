@@ -150,7 +150,7 @@ Reaktörün üç sabiti (β, Λ, λ) tek bir boyutsuz sayıya, ε'a iner. Örnek
 
 r = 1 çevresinde geçişin genişliği √ε = 0.035 mertebesindedir. d(ln y)/dr geçiş bölgesinde yerel bir tepe yapar: r = 0.996'da 14.8. (r → 0 iken y ≈ r olduğundan aynı türev 1/r gibi büyür; oradaki artış y'nin sıfırdan başlamasından gelir.) Yani bu bölgede ρ/β'daki 0.01'lik artış büyüme hızını yaklaşık %15 artırır.
 
-### 10.3 Ters problem: gücü iki katına çıkarmak için ρ(t) ne olmalı?
+### 10.3 Ters problem: gücü iki katına çıkaran ρ(t)
 
 ![Ters problem](output/inverse-kinetics.gif)
 

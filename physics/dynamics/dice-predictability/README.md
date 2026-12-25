@@ -1,4 +1,4 @@
-# Bardakta zar: sonuç ne kadar önceden hesaplanabilir?
+# Bardakta zar: rijit cisim dinamiği ve öngörülebilirlik sınırı
 
 ![Bardakta zar](output/dice-predictability.png)
 
@@ -62,13 +62,13 @@ Yakınsama denetimi (T_s = 1 s, son üst yüzün başlangıçtakiyle aynı olma 
 
 Farklar istatistik olarak ayırt edilemiyor. Bu iki hücrede (e = 0.5, μ = 0.3) 64 → 256 için "aynı" oranında yaklaşık 6.5, "karşı" oranında 7, "yan" oranında 10 puana kadar bir etki dışlanamıyor. Duvarla birlikte kubbenin çevresel parça sayısı da artar; kubbedeki halka sayısı (8) ve zarın ağı sabittir (SONUC.md, Bölüm 3b).
 
-### 3. Kopya testi: ayrışma sonrası sonuç bağımsız mı?
+### 3. Kopya testi: ayrışma sonrası bağımsızlık
 
 Şiddetli sallama, T_s = 1 s. 30 başlangıç koşulunun her biri için 10 kopya; kopyalar t = 0.5 s'de 12 boyutlu durumda 10⁻⁶ bozulur. Kopyanın referansla aynı yüzü verme oranı 0.137 (önyükleme %95 [0.097, 0.180]); aynı başlangıç yüzüne koşullu iki bağımsız çekim için beklenen değer 0.167'dir.
 
-### 4. Sonuç ne zaman belirleniyor?
+### 4. Sonucun belirlenme anı
 
-![Sonuç ne zaman belirleniyor](output/determination.png)
+![Sonucun belirlenme anı](output/determination.png)
 
 Aynı düzende δ₀ = 10⁻³ bozma, sallamanın bitişine (1.3 s) göre farklı anlarda verildiğinde kopyanın referansla aynı yüzü verme oranı: bitişten 0.4 s önce 0.170, 0.2 s önce 0.473, 0.1 s önce 0.657, bitişte 0.980, bırakma sırasında 1.000. Sonuç sallamanın son ~0.4 s'sinde belirlenir.
 

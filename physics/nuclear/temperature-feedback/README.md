@@ -1,4 +1,4 @@
-# Sıcaklık geri beslemesi: reaktör gücünü kendisi nasıl sınırlar?
+# Sıcaklık geri beslemesi: Doppler etkisi, denge ve kararlılık
 
 ![Sıcaklık geri beslemesi](output/temperature-feedback.png)
 
@@ -11,7 +11,7 @@ Kritik ve durağan bir basınçlı su reaktörü (PWR) 20 kW/m doğrusal güçte
 - (b) Bu denge küçük sapmalara karşı kararlı mıdır? Kararlılık hangi sabitlere bağlıdır?
 - (c) Güç dengeye nasıl yaklaşır, salınım olur mu?
 
-## 1. Neden geri besleme var?
+## 1. Geri beslemenin fiziksel kaynağı
 Yakıtın büyük kısmı U-238'dir. U-238 bazı enerjilerdeki (rezonans) nötronları güçlü biçimde yutar. Yakıt ısınınca çekirdeklerin ısıl hareketi artar, rezonans tepeleri alçalıp genişler (Doppler genişlemesi). Tepenin altındaki alan yaklaşık aynı kalır; seyreltik bir ortamda bu yüzden toplam yutulma pek değişmezdi. Yakıtta ise tepe enerjisindeki nötronlar o kadar güçlü yutulur ki akı bu enerjide çöker; pelette kalanlar da yüzeye yakın yutulur ve içeriye ulaşamaz (öz perdeleme). Tepe alçalınca bu nötronlar yine yutulur, genişleyen kanatlar ise yeni enerjilerdeki nötronları da yutmaya başlar. Toplam yutulma artar, reaktivite düşer. Düşük zenginlikli yakıtta U-238'in bu etkisi, U-235 rezonanslarının katkısına baskındır.
 
 Etki yakıt sıcaklığını anında izler, ısının suya geçmesini beklemez. Güce göre gecikmesi yalnız yakıtın ısınma süresidir (Bölüm 4).
@@ -156,7 +156,7 @@ Demek ki c₂c₁ > c₃c₀ her zaman sağlanır. Bütün köklerin gerçel kı
 
 Gücün önce aşıp sonra alttan yaklaşması salınım değildir: üç kök de gerçektir, bu davranış üç üstelin toplamından doğar. Sıcaklık bu örnekte son değerini aşmadan tekdüze artar.
 
-## 8. Yakıtı tek sıcaklıkla temsil etmek yeterli mi?
+## 8. Tek sıcaklık yaklaşımının geçerliliği
 Pelet eşit hacimli 60 halkaya bölünüp ısı denklemi (k(T) ve c(T) ile) nokta kinetiğiyle birlikte çözüldü. k(T) ve sınır koşulu yakıt çubuğu çözümündekiyle aynıdır (IAEA-TECDOC-1496; pelet yüzeyinden suya gaz aralığı, kılıf ve su dirençleri, durağan). Geri besleme halkaların hacim ortalama sıcaklığından alınır.
 
 | t (s) | n, halkalı | n, tek sıcaklık | T, halkalı (°C) | T, tek sıcaklık (°C) |

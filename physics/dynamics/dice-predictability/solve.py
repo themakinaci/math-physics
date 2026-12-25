@@ -307,7 +307,7 @@ def karisma_sekil(g):
     for t in leg.get_texts():
         t.set_color(st.INK)
     col = st.Column(fig)
-    col.title("Karışma eğrisi", "Zar ne kadar sallanınca başlangıcı unutur?")
+    col.title("Karışma eğrisi", "Sallama süresiyle başlangıca bağımlılığın azalması")
     col.step(1, "Ölçüt", ["Son üst yüzün başlangıçtaki üst yüzle aynı olma oranı.",
                           "Tam karışmış zarda 1/6; 400 başlangıç koşulu / nokta."])
     col.step(2, "Şiddetli sallama (20 mm)", ["$T_s$ = 0.5 s'de 0.27, $T_s$ ≥ 1 s'de 1/6 ile tutarlı",
@@ -341,7 +341,7 @@ def belirlenme_sekil(kt):
     ax.set_ylim(0, 1.05)
     grafik_ekseni(ax, "bozma anı $t$ (s)", "kopyanın referansla aynı yüz oranı", [0.9, 1.0, 1.1, 1.2, 1.3, 1.4], [0, 0.25, 0.5, 0.75, 1.0])
     col = st.Column(fig)
-    col.title("Sonuç ne zaman belirleniyor?", "Bozma anına göre aynı sonuç oranı")
+    col.title("Sonucun belirlenme anı", "Bozma anına göre aynı sonuç oranı")
     col.step(1, "Deney", ["Şiddetli sallama, $T_s$ = 1 s (0.3–1.3 s), e = 0.5, μ = 0.3.",
                           "30 başlangıç koşulu × 10 kopya; verilen andan sonraki",
                           "ilk temassız adımda 12 boyutlu durum 10⁻³ bozulur."])
