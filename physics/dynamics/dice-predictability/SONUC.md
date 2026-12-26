@@ -136,13 +136,13 @@ Son kodun bağımsız denetiminde bulunan ve düzeltilen hatalar; Bölüm 4 ve 4
 - İkinci kod denetimi (18.12): yukarıdaki düzeltmelerin hepsi doğru bulundu. Kalan sağlamlık eksikleri giderildi: ana.py'de model denetimi yalnız ilgili grubun bitmiş işlerine bakıyor; analiz.py eksik satırları atlıyor; kopru2.py model dosyasını model.py ile karşılaştırıyor, koşucu hata kodunu denetliyor, "hepsi aynı" sayımı 10 kopyanın hepsini istiyor (t = 1.1 s'de katı tanımla yeniden sayıldı: 7 / 30, değişmedi); ucus.py kaçan koşuları ve hata kodunu denetliyor, kullanılmayan büyüme hızı önyüklemesi kaldırıldı. Pilot betiği (pilot2.py) rapordan çıkarıldı; raporda kullanılan yardımcılar ortak.py'ye taşındı.
 
 ## Ek denetim düzeltmeleri (24.12)
-Bölüm 3b ve temas denetimi, ikinci bir modelle (Gemini) denetlendi. Benzetim sonuçları değişmedi; analiz ve sınama kusurları giderildi.
+Bölüm 3b ve temas denetimi yeniden denetlendi. Benzetim sonuçları değişmedi; analiz ve sınama kusurları giderildi.
 - Altı yüz karşılaştırmasında bağımsız örneklem ki-karesi yerine eşleştirilmiş Stuart–Maxwell testi; "karşı" ve "yan" için de eşleştirilmiş aralık.
 - Eğik taban sınamasında zar bardak duvarına çarpıyordu; ölçüm penceresi kısaltıldı ve ivme kuramla karşılaştırıldı.
 - Eğik taban ve eğik çarpma, asıl koşunun zaman adımıyla ve ölçülen e ile koşuluyor.
 - model.py'de blok sayısı genel değişken yerine parametre; üretilen model dosyası değişmedi.
 - İkinci turda, kalan kaymanın e² ile gittiği ve zaman sabitine bağlı olmadığı bulundu; Bölüm 3c ve README buna göre düzeltildi.
-- Üçüncü turda Gemini, Bölüm 3b'nin oranlarını, aralıklarını ve testlerini ham veriden kendi koduyla yeniden hesapladı. Yalnız iki p değeri farklıydı (0.505'in yeniden yuvarlanmasıyla 0.51 yazılmıştı, doğrusu 0.50); düzeltildi. Eğik tabandaki fark için kurulan kesin neden iddiası daraltıldı, ek ölçümler kalibre2.py'ye girdi.
+- Üçüncü turda Bölüm 3b'nin oranları, aralıkları ve testleri ham veriden ayrı bir kodla yeniden hesaplandı. Yalnız iki p değeri farklıydı (0.505'in yeniden yuvarlanmasıyla 0.51 yazılmıştı, doğrusu 0.50); düzeltildi. Eğik tabandaki fark için kurulan kesin neden iddiası daraltıldı, ek ölçümler kalibre2.py'ye girdi.
 
 ## Sonuç (iddia sınırı)
 Bütün maddeler bu modelle (ölçülmemiş e, μ ve bardak hareketi, yumuşak temas, çokyüzlü zar ağı) ve δ₀ ≥ 1e-6 için geçerlidir. Bölüm 1–3'teki koşu sayısı 7 800'dür; Bölüm 3b'deki 1 600 koşu ile Bölüm 4–4c'deki ayrışma ve kopya koşuları buna dahil değildir.

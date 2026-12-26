@@ -85,7 +85,7 @@ Sınırlar: Sonuçlar yalnız benzetime aittir, gerçek bir zar ve bardakla dene
 
 ## Denetim
 
-Model, kod ve sonuçlar adım adım ikinci bir model (Gemini) ile denetlendi: temas modeli, zaman adımı yakınsaması, sayısal artefakt testleri (çözücü toleransı, çarpışma toleransı, ağ ve duvar çözünürlüğü, zaman adımı), istatistik yöntemleri ve kodun mantığı. Bulunan hatalar ve düzeltmeleri SONUC.md'de "Kod denetimi düzeltmeleri" bölümündedir. Tablolar ham çıktılardan bağımsız bir sayımla ve `solve.py` ile yeniden üretilir.
+Model, kod ve sonuçlar adım adım denetlendi: temas modeli, zaman adımı yakınsaması, sayısal artefakt testleri (çözücü toleransı, çarpışma toleransı, ağ ve duvar çözünürlüğü, zaman adımı), istatistik yöntemleri ve kodun mantığı. Bulunan hatalar ve düzeltmeleri SONUC.md'de "Kod denetimi düzeltmeleri" bölümündedir. Tablolar ham çıktılardan bağımsız bir sayımla ve `solve.py` ile yeniden üretilir. Çalışma hakem denetiminden geçmemiştir.
 
 ## Çalıştırma
 

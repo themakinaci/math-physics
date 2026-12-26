@@ -201,7 +201,7 @@ cd lean && lake exe cache get && lake build
 
 ## Denetim
 
-Çözüm, kurgu, görseller ve Lean teoremlerinin kapsamı birkaç turda ikinci bir modelle (Gemini) denetlendi ve sonuçlar resmi çözümle karşılaştırıldı. Düzeltilenler: B-5'te f ile u'nun karıştırılması, A-4'ün sorunun istediği değişkenlerle yazılması, Şekil 2 okumasında kalibrasyon ve etiket karışması (γ önce 1.65–1.70 okunuyordu), B-9'da F'nin |g|'ye göre normalizasyonu ve γ = 2 karşılaştırmasında iç noktalarla yüzeyin ayrılması.
+Çözüm, kurgu, görseller ve Lean teoremlerinin kapsamı birkaç turda denetlendi ve sonuçlar resmi çözümle karşılaştırıldı. Çalışma hakem denetiminden geçmemiştir. Düzeltilenler: B-5'te f ile u'nun karıştırılması, A-4'ün sorunun istediği değişkenlerle yazılması, Şekil 2 okumasında kalibrasyon ve etiket karışması (γ önce 1.65–1.70 okunuyordu), B-9'da F'nin |g|'ye göre normalizasyonu ve γ = 2 karşılaştırmasında iç noktalarla yüzeyin ayrılması.
 
 ---
 
